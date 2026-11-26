@@ -31,8 +31,6 @@ export function Resume() {
   const [locale] = useLocale()
   const localized = useLocalizedText()
 
-  const resumeLanguage = t('resume.currentLanguage')
-
   return (
     <Section id="resume" className="mx-auto w-full max-w-[1400px] px-4">
       <SectionHeading
@@ -43,7 +41,7 @@ export function Resume() {
 
       <div className="grid gap-6 lg:grid-cols-[0.75fr_1.25fr] lg:gap-8">
         <Reveal>
-          <div className="flex h-full flex-col gap-5 rounded-2xl border border-border bg-card p-6 shadow-card lg:sticky lg:top-28">
+          <div className="flex flex-col gap-5 rounded-2xl border border-border bg-card p-6 shadow-card lg:sticky lg:top-8">
             <span className="flex size-12 items-center justify-center rounded-xl bg-primary-soft text-accent-text">
               <FileText className="size-6" aria-hidden />
             </span>
@@ -60,7 +58,7 @@ export function Resume() {
             <Button asChild size="lg" className="mt-auto w-full">
               <a href={RESUME_FILES[locale]} download>
                 <Download aria-hidden />
-                {t('resume.downloadLanguage', { language: resumeLanguage })}
+                {t('resume.downloadLanguage')}
               </a>
             </Button>
           </div>

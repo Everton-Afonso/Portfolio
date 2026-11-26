@@ -195,7 +195,8 @@ export function ProfileSidebar() {
         <Button asChild size="lg" className="w-full">
           <a href={RESUME_FILES[locale]} download>
             <Download aria-hidden />
-            {t('resume.downloadLanguage', { language: t('resume.currentLanguage') })}
+            
+            {t('resume.downloadLanguage')}
           </a>
         </Button>
       </div>

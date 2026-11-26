@@ -15,7 +15,7 @@ const CODE_LINES: {
     tokens: [
       { text: '  stack', tone: 'key' },
       { text: ': ', tone: 'punct' },
-      { text: "['React', 'TypeScript']", tone: 'string' },
+      { text: "['React', 'TypeScript, Node']", tone: 'string' },
       { text: ',', tone: 'punct' },
     ],
   },
@@ -45,13 +45,14 @@ const TERMINAL_LINES = [
 ]
 
 const CHIPS = [
-  { label: 'React', className: 'left-0 top-10 animate-float' },
-  { label: 'TypeScript', className: 'right-2 top-0 [animation-delay:1.2s] animate-float' },
+  { label: 'React / Node', className: 'left-0 top-10 animate-float' },
+  { label: 'TypeScript/ JavaScript', className: 'right-2 top-0 [animation-delay:1.2s] animate-float' },
   { label: 'VTEX / GraphQL', className: 'bottom-6 left-4 [animation-delay:2.4s] animate-float' },
 ]
 
 export function HeroVisual() {
   const { t } = useTranslation()
+  const technologies = ['React', 'TypeScript', 'VTEX', "Node"];
 
   return (
     <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
@@ -69,9 +70,9 @@ export function HeroVisual() {
           <span className="size-2.5 rounded-full bg-primary/80" aria-hidden />
           <span className="size-2.5 rounded-full bg-border" aria-hidden />
           <span className="size-2.5 rounded-full bg-border" aria-hidden />
-          <span className="ml-3 truncate rounded-full bg-muted px-3 py-1 text-[11px] text-muted-foreground">
+          {/* <span className="ml-3 truncate rounded-full bg-muted px-3 py-1 text-[11px] text-muted-foreground">
             portfolio.dev
-          </span>
+          </span> */}
         </div>
 
         <div className="p-5">
@@ -106,10 +107,12 @@ export function HeroVisual() {
           </pre>
         </div>
 
-        <div className="grid grid-cols-3 gap-px border-t border-border bg-border">
-          {['React', 'TypeScript', 'VTEX'].map((item) => (
+        <div className="grid grid-cols-4 gap-px border-t border-border bg-border">
+          {technologies.map((item) => (
             <div key={item} className="bg-card px-3 py-3 text-center">
-              <p className="font-display text-sm font-bold text-foreground">{item}</p>
+              <p className="font-display text-xs font-bold text-foreground md:text-sm">
+                {item}
+              </p>
             </div>
           ))}
         </div>
