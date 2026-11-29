@@ -1,12 +1,12 @@
 import { ArrowUpRight } from 'lucide-react'
-import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { SocialLinks } from '@/components/layout/SocialLinks'
 import { LanguageSwitcher } from '@/components/navigation/LanguageSwitcher'
 import { MobileMenu } from '@/components/navigation/MobileMenu'
 import { Button } from '@/components/ui/button'
-import { SITE } from '@/lib/constants'
+import { CONTACT, SITE } from '@/lib/constants'
+import { useScrolled } from '@/hooks/useScrolled'
 import { cn } from '@/lib/utils'
 
 interface HeaderProps {
@@ -14,16 +14,9 @@ interface HeaderProps {
   className?: string
 }
 
-export function Header({ activeId, className }: HeaderProps) {
+export function MobileHeader({ activeId, className }: HeaderProps) {
   const { t } = useTranslation()
-  const [scrolled, setScrolled] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  const scrolled = useScrolled()
 
   return (
     <header
@@ -40,23 +33,28 @@ export function Header({ activeId, className }: HeaderProps) {
           href="#home"
           className="font-display text-base font-extrabold tracking-tight text-foreground md:text-lg"
         >
-          {SITE.name}
+          {SITE.name.split(' ')[0]}
           <span className="text-primary" aria-hidden>
             .
           </span>
+          Dev
         </a>
 
         <div className="flex items-center gap-2 md:gap-3">
           <div className="hidden md:flex">
             <SocialLinks />
           </div>
+
           <LanguageSwitcher />
+
           <Button asChild size="sm" className="hidden sm:inline-flex">
-            <a href="#contact">
+            <a href={`mailto:${CONTACT.email}`}>
               {t('navigation.hire')}
+
               <ArrowUpRight aria-hidden />
             </a>
           </Button>
+
           <MobileMenu activeId={activeId} />
         </div>
       </div>

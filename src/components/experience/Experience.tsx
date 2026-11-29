@@ -1,4 +1,4 @@
-import { CalendarDays, Briefcase } from 'lucide-react'
+import { Briefcase, Building2, CalendarDays, MapPin } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { RevealItem } from '@/components/layout/Reveal'
@@ -6,7 +6,7 @@ import { Section } from '@/components/layout/Section'
 import { SectionHeading } from '@/components/layout/SectionHeading'
 import { experiences } from '@/data/experience'
 import { useLocalizedText } from '@/hooks/useLocalization'
-import { cn, isPlaceholder } from '@/lib/utils'
+import { cn } from '@/lib/utils'
 
 export function Experience() {
   const { t } = useTranslation()
@@ -43,25 +43,32 @@ export function Experience() {
                 </h3>
 
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-                  <span
-                    className={cn(
-                      'inline-flex items-center gap-1.5 font-medium text-foreground/80',
-                      isPlaceholder(role) && 'font-mono text-xs text-muted-foreground',
-                    )}
-                  >
+                  <span className="inline-flex items-center gap-1.5 font-medium text-foreground/80">
                     <Briefcase className="size-3.5 text-accent-text" aria-hidden />
                     {role}
                   </span>
-                  <span
-                    className={cn(
-                      'inline-flex items-center gap-1.5 text-muted-foreground',
-                      isPlaceholder(period) && 'font-mono text-xs',
-                    )}
-                  >
+                  <span className="inline-flex items-center gap-1.5 text-muted-foreground">
                     <CalendarDays className="size-3.5" aria-hidden />
                     {period}
                   </span>
+                  <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+                    <MapPin className="size-3.5" aria-hidden />
+                    {localized(experience.location)}
+                  </span>
                 </div>
+
+                {experience.client ? (
+                  <p className="mt-2 inline-flex w-fit items-center gap-1.5 rounded-full border border-primary/25 bg-primary-soft px-3 py-1 text-xs font-semibold text-accent-text">
+                    <Building2 className="size-3.5" aria-hidden />
+                    {localized(experience.client)}
+                  </p>
+                ) : null}
+
+                {experience.summary ? (
+                  <p className="mt-3 text-sm italic leading-relaxed text-muted-foreground">
+                    {localized(experience.summary)}
+                  </p>
+                ) : null}
               </div>
 
               <ul className="mt-4 flex flex-col gap-2">
@@ -71,10 +78,7 @@ export function Experience() {
                   return (
                     <li
                       key={text}
-                      className={cn(
-                        'flex gap-3 text-sm leading-relaxed text-muted-foreground md:text-base',
-                        isPlaceholder(text) && 'font-mono text-xs',
-                      )}
+                      className="flex gap-3 text-sm leading-relaxed text-muted-foreground text-justify md:text-base"
                     >
                       <span
                         aria-hidden

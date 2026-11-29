@@ -1,39 +1,68 @@
-import type { ProfileInfoSection, ProfileLanguage, ProfileMeta } from '@/types/profile'
+import type { ProfileEducation, ProfileFact, ProfileLanguage } from '@/types/profile'
 
 /**
- * Profile data lives here, separated from presentation.
- *
- * Personal values come from environment variables so nothing is invented and
- * every field stays configurable. Empty values are hidden by the component.
+ * Quick facts shown in the "About" section (from the resume header and
+ * "Availability" section).
  */
-export const profileMeta: ProfileMeta = {
-  photo: import.meta.env.VITE_PROFILE_IMAGE?.trim() ?? '',
-  available: import.meta.env.VITE_PROFILE_AVAILABLE === 'true',
-  location: import.meta.env.VITE_PROFILE_LOCATION?.trim() ?? '',
-  availability: import.meta.env.VITE_PROFILE_AVAILABILITY?.trim() ?? '',
-}
-
-export const profileInfoSections: readonly ProfileInfoSection[] = [
-  { id: 'experience', labelKey: 'profile.info.experience' },
-  { id: 'location', labelKey: 'profile.info.location' },
-  { id: 'availability', labelKey: 'profile.info.availability' },
+export const profileFacts: readonly ProfileFact[] = [
+  {
+    id: 'experience',
+    value: {
+      'pt-BR': '5+ anos · mais de 25 lojas de e-commerce',
+      'en-US': '5+ years · 25+ e-commerce storefronts',
+    },
+  },
+  {
+    id: 'current',
+    value: {
+      'pt-BR': 'Cadastra · Samsung Argentina (5 contas VTEX)',
+      'en-US': 'Cadastra · Samsung Argentina (5 VTEX accounts)',
+    },
+  },
+  {
+    id: 'location',
+    value: {
+      'pt-BR': 'Machado, MG · Remoto',
+      'en-US': 'Brazil · Remote',
+    },
+  },
+  {
+    id: 'availability',
+    value: {
+      'pt-BR': 'Trabalho remoto em tempo integral',
+      'en-US': 'Full-time remote from Brazil, with overlap with U.S. business hours',
+    },
+  },
 ]
 
-/**
- * Languages are shown without proficiency percentages unless `level` is filled.
- */
 export const profileLanguages: readonly ProfileLanguage[] = [
-  { id: 'pt-BR', labelKey: 'profile.languages.pt' },
-  { id: 'en-US', labelKey: 'profile.languages.en' },
+  {
+    id: 'pt-BR',
+    name: { 'pt-BR': 'Português', 'en-US': 'Portuguese' },
+    level: { 'pt-BR': 'Nativo', 'en-US': 'Native' },
+  },
+  {
+    id: 'en-US',
+    name: { 'pt-BR': 'Inglês', 'en-US': 'English' },
+    level: {
+      'pt-BR': 'Intermediário. Leitura técnica e escrita no dia a dia; conversação em desenvolvimento',
+      'en-US':
+        'Intermediate. Comfortable with technical reading and written communication; spoken English actively improving',
+    },
+  },
 ]
 
-/**
- * Extra competencies that are not part of the core `technologies` list.
- * Technical terms, kept untranslated on purpose.
- */
-export const additionalSkills: readonly string[] = [
-  'REST APIs',
-  'Headless Commerce',
-  'Web Performance',
-  'E-commerce',
+export const education: readonly ProfileEducation[] = [
+  {
+    id: 'ifsuldeminas',
+    degree: {
+      'pt-BR': 'Bacharelado em Sistemas de Informação',
+      'en-US': 'Bachelor of Science in Information Systems',
+    },
+    institution: {
+      'pt-BR': 'Instituto Federal do Sul de Minas Gerais (IFSULDEMINAS), Campus Machado',
+      'en-US': 'Federal Institute of Southern Minas Gerais (IFSULDEMINAS), Campus Machado',
+    },
+    period: '2017 – 2021',
+  },
 ]

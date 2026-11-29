@@ -27,6 +27,7 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
       )}
     >
       <Globe className="size-3.5 text-accent-text" aria-hidden />
+
       <span aria-hidden>{locale === 'pt-BR' ? 'PT' : 'EN'}</span>
     </button>
   )

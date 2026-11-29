@@ -16,7 +16,7 @@ const SheetOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      'fixed inset-0 z-50 bg-foreground/40 backdrop-blur-sm data-[state=open]:animate-fade-in',
+      'fixed inset-0 z-50 bg-foreground/40 backdrop-blur-sm data-[state=open]:animate-overlay-in data-[state=closed]:animate-overlay-out motion-fade',
       className,
     )}
     {...props}
@@ -34,15 +34,17 @@ const SheetContent = React.forwardRef<
 >(({ className, children, closeLabel = 'Close', ...props }, ref) => (
   <SheetPortal>
     <SheetOverlay />
+
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        'fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col gap-6 bg-card p-6 shadow-card-hover transition duration-300 data-[state=closed]:translate-x-full data-[state=open]:translate-x-0',
+        'fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col gap-6 bg-card p-6 shadow-card-hover will-change-transform data-[state=open]:animate-sheet-in data-[state=closed]:animate-sheet-out motion-fade',
         className,
       )}
       {...props}
     >
       {children}
+
       <DialogPrimitive.Close
         aria-label={closeLabel}
         className="absolute right-4 top-4 rounded-full p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"

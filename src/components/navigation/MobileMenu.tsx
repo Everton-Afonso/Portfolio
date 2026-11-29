@@ -6,7 +6,7 @@ import { SocialLinks } from '@/components/layout/SocialLinks'
 import { LanguageSwitcher } from '@/components/navigation/LanguageSwitcher'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
-import { NAV_ITEMS } from '@/lib/constants'
+import { CONTACT, NAV_ITEMS } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 
 interface MobileMenuProps {
@@ -44,7 +44,7 @@ export function MobileMenu({ activeId }: MobileMenuProps) {
                       href={`#${id}`}
                       aria-current={active ? 'true' : undefined}
                       className={cn(
-                        'flex items-center justify-between rounded-md px-3 py-3 font-display text-lg font-bold transition-colors',
+                        'flex items-center justify-between rounded-md px-3 py-3 font-display font-bold transition-colors lg:text-lg text-sm',
                         active
                           ? 'bg-primary-soft text-accent-text'
                           : 'text-foreground hover:bg-muted',
@@ -69,7 +69,7 @@ export function MobileMenu({ activeId }: MobileMenuProps) {
           </div>
           <SheetClose asChild>
             <Button asChild className="w-full">
-              <a href="#contact">
+              <a href={`mailto:${CONTACT.email}`}>
                 {t('navigation.hire')}
                 <ArrowUpRight aria-hidden />
               </a>

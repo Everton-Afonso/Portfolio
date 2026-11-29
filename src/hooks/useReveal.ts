@@ -22,6 +22,7 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(delay = 0): Re
 
       if (typeof IntersectionObserver === 'undefined') {
         setVisible(true)
+
         return
       }
 
@@ -36,6 +37,7 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(delay = 0): Re
               } else {
                 setVisible(true)
               }
+              
               observer.unobserve(entry.target)
             }
           }

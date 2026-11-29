@@ -1,4 +1,4 @@
-import { Blocks, Bug, Code, Gauge, Plug, ShoppingCart, type LucideIcon } from 'lucide-react'
+import { Bug, Code, Gauge, Plug, ShieldCheck, ShoppingCart, Users, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { RevealItem } from '@/components/layout/Reveal'
@@ -14,7 +14,8 @@ const ICONS: Record<ExpertiseIcon, LucideIcon> = {
   plug: Plug,
   gauge: Gauge,
   bug: Bug,
-  blocks: Blocks,
+  users: Users,
+  shield: ShieldCheck,
 }
 
 export function Expertise() {
@@ -22,7 +23,7 @@ export function Expertise() {
   const localized = useLocalizedText()
 
   return (
-    <Section id="skills" surface>
+    <Section id="expertise" surface>
       <div className="mx-auto w-full max-w-[1400px] px-4">
         <SectionHeading
           eyebrow={t('expertise.eyebrow')}
@@ -47,7 +48,7 @@ export function Expertise() {
                   {String(index + 1).padStart(2, '0')}
                 </span>
 
-                <span className="flex size-11 items-center justify-center rounded-xl bg-primary-soft text-accent-text transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                <span className="flex size-11 items-center justify-center rounded-xl bg-primary-soft text-accent-text transition-colors group-hover:bg-primary group-hover:text-white">
                   <Icon className="size-5" aria-hidden />
                 </span>
 
@@ -55,7 +56,8 @@ export function Expertise() {
                   <h3 className="font-display text-lg font-bold text-foreground">
                     {localized(item.title)}
                   </h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
+
+                  <p className="text-sm leading-relaxed text-muted-foreground text-justify">
                     {localized(item.description)}
                   </p>
                 </div>

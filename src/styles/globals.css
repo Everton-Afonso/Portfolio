@@ -157,4 +157,31 @@
     opacity: 1;
     transform: none;
   }
+
+  /* Overlays/sheets: swap the slide for a gentle fade instead of cutting it */
+  .motion-fade[data-state='open'] {
+    animation: motion-fade-in 220ms ease-out both !important;
+  }
+
+  .motion-fade[data-state='closed'] {
+    animation: motion-fade-out 180ms ease-in both !important;
+  }
+}
+
+@keyframes motion-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes motion-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }

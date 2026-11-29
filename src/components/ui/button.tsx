@@ -9,7 +9,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground shadow-soft hover:bg-primary-hover',
+        default: 'bg-primary text-white shadow-soft hover:bg-primary-hover',
         secondary: 'bg-foreground text-background hover:bg-foreground/90',
         outline:
           'border border-border bg-card text-foreground hover:border-foreground/30 hover:bg-muted',
@@ -38,6 +38,7 @@ export interface ButtonProps
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : 'button'
+
     return (
       <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />
     )

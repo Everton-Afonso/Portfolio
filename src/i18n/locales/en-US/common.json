@@ -1,198 +1,91 @@
-
 {
   "common": {
-    "name": "Everton Afonso",
-    "role": "Full Stack Developer",
-    "todo": "Information being updated",
-    "skipToContent": "Skip to main content",
-    "language": "Language",
-    "scroll": "Scroll to explore my work"
+    "skipToContent": "Skip to main content"
   },
   "navigation": {
     "home": "Home",
-    "about": "About Me",
-    "projects": "Projects",
+    "about": "About",
     "experience": "Experience",
-    "skills": "Technologies",
+    "expertise": "Expertise",
+    "skills": "Tech Stack",
     "resume": "Resume",
-    "contact": "Contact",
     "openMenu": "Open navigation menu",
     "closeMenu": "Close navigation menu",
     "menu": "Menu",
     "primary": "Main navigation",
     "switchLanguage": "Mudar para português",
-    "hire": "Get in Touch"
+    "hire": "Get in Touch",
+    "backToTop": "Back to top"
+  },
+  "social": {
+    "email": "E-mail"
   },
   "hero": {
-    "badge": "Full Stack Developer",
-    "titleLine1": "Turning challenges into efficient, scalable ",
-    "titleHighlight": "digital solutions.",
-    "description": "Full Stack Developer experienced in large-scale e-commerce applications. Specializing in React, TypeScript, and VTEX IO, I build solutions, integrate systems, and optimize web performance to deliver faster, more reliable digital experiences.",
-    "primaryCta": "Explore Projects",
+    "badge": "Full Stack Developer · 5+ years",
+    "titleLine1": "I build fast, scalable e-commerce",
+    "titleHighlight": "platforms.",
+    "description": "5+ years building and optimizing enterprise e-commerce platforms with React, Next.js, Node.js, TypeScript, GraphQL and VTEX IO. Shipped features, fixes and performance work across 25+ storefronts.",
+    "primaryCta": "View Experience",
     "secondaryCta": "Download Resume",
-    "github": "GitHub",
-    "linkedin": "LinkedIn",
+    "connect": "Contact",
     "codeCardLabel": "developer.config.ts",
-    "terminalLabel": "terminal",
-    "metricsTitle": "Where I Make an Impact",
-    "stackLine": "React · TypeScript · VTEX IO · Performance"
-  },
-  "technologies": {
-    "eyebrow": "Tech Stack",
-    "title": "Technologies I Work With",
-    "description": "I work with technologies and tools to build modern applications, integrate systems, and develop scalable solutions, with a strong focus on code quality, maintainability, and performance.",
-    "categories": {
-      "frontend": "Frontend Development",
-      "backend": "Backend Development",
-      "ecommerce": "E-commerce Platforms",
-      "database": "Databases",
-      "tooling": "Development Tools"
-    }
+    "terminalLabel": "terminal"
   },
   "about": {
-    "eyebrow": "Get to Know Me",
+    "eyebrow": "About Me",
     "title": "More Than Just Writing Code",
-    "paragraph1": "I'm a Full Stack Developer with approximately 4 years of experience in web development, working on e-commerce platforms and applications that demand scalability, reliability, and a seamless user experience. My core expertise lies in React, TypeScript, and the VTEX IO ecosystem.",
-    "paragraph2": "I currently work at Cadastra, dedicated to Samsung SDS's international project. My responsibilities include developing and maintaining components, services, and middleware, integrating REST and GraphQL APIs, investigating production incidents, and improving web performance. Previously, I worked at CoreBiz, developing solutions for e-commerce operations.",
-    "paragraph3": "I enjoy looking beyond the code to understand problems, investigate root causes, and develop solutions that make sense in the long term. I'm continuously expanding my knowledge of software architecture, backend development, and performance engineering, with the goal of building reliable, well-structured applications.",
-    "indicators": {
-      "frontend": "React Applications & Interfaces",
-      "ecommerce": "E-commerce Solutions",
-      "performance": "Web Performance",
-      "api": "APIs & Integrations"
-    },
-    "highlightTitle": "My Development Approach",
-    "highlights": {
-      "quality": "Clean, maintainable, and well-structured code",
-      "performance": "Performance and user experience",
-      "collaboration": "Teamwork, communication, and continuous improvement",
-      "ownership": "Taking ownership from development to production"
-    }
-  },
-  "projects": {
-    "eyebrow": "Projects & Solutions",
-    "title": "From Ideas to Implementation",
-    "description": "A selection of professional work and personal projects showcasing my experience in web application development, developer tools, system integrations, and performance optimization.",
-    "viewCase": "Explore Project",
-    "github": "View Code on GitHub",
-    "live": "View Live Demo",
-    "technologies": "Technologies Used",
-    "status": {
-      "completed": "Completed",
-      "in-progress": "In Development"
-    },
-    "categories": {
-      "ecommerce": "E-commerce",
-      "frontend": "Frontend Development",
-      "performance": "Web Performance",
-      "developer-tools": "Developer Tools",
-      "chrome-extension": "Chrome Extension",
-      "web-applications": "Web Applications"
-    },
-    "inProgress": {
-      "eyebrow": "Currently Building",
-      "title": "What I'm Working On",
-      "description": "Ongoing projects and experiments where I explore new technologies, strengthen my skills, and turn ideas into practical solutions."
+    "paragraph1": "I hold a Bachelor's degree in Information Systems from IFSULDEMINAS and built my career in e-commerce. I started on the frontend, building VTEX IO storefronts for large operations across Latin America, and today I work as a Full Stack Developer on Samsung SDS's international operation. I'm responsible for performance and security on 5 Samsung Argentina VTEX accounts, where I improved page load metrics (LCP, CLS) by 20%.",
+    "paragraph2": "I like to understand the problem before writing code: find the root cause, propose the simplest solution that holds up, and follow it through to production. I work well in cross-functional, remote teams, partnering with Product, UX/UI, QA and Backend.",
+    "factsTitle": "At a Glance",
+    "facts": {
+      "experience": "Experience",
+      "current": "Currently",
+      "location": "Location",
+      "availability": "Availability"
     }
   },
   "experience": {
-    "eyebrow": "My Career Journey",
-    "title": "Turning Experience Into Solutions",
-    "description": "My professional background includes developing and evolving e-commerce applications, integrating systems, maintaining production environments, and continuously improving web performance and user experience.",
-    "roleLabel": "Role",
-    "periodLabel": "Period",
-    "technologiesLabel": "Technologies & Tools"
+    "eyebrow": "Career",
+    "title": "Professional Experience",
+    "description": "5+ years building, integrating and optimizing large-scale e-commerce platforms across 25+ storefronts.",
+    "technologiesLabel": "Technologies"
   },
   "expertise": {
-    "eyebrow": "Areas of Expertise",
-    "title": "How I Can Contribute to Your Project",
-    "description": "I combine frontend and backend development, e-commerce platform expertise, and a performance-driven mindset to build solutions that meet business needs and deliver consistent user experiences.",
-    "itemLabel": "Area of Expertise"
+    "eyebrow": "Expertise",
+    "title": "How I Can Help Your Team",
+    "description": "End-to-end e-commerce experience: from the interface to integrations, with attention to performance and production stability."
   },
-  "performance": {
-    "eyebrow": "Web Performance",
-    "title": "Performance Isn't an Afterthought. It's Part of the Experience.",
-    "description": "An application needs to do more than work correctly. It should also be fast, stable, and responsive. I focus on identifying bottlenecks, analyzing metrics such as LCP, CLS, and TBT, optimizing JavaScript and CSS resources, and investigating loading issues to deliver measurable improvements in user experience.",
-    "note": "Results and performance indicators are based on real measurements and analysis. No fabricated metrics."
+  "technologies": {
+    "eyebrow": "Tech Stack",
+    "title": "Technologies I Use Every Day",
+    "description": "The tools I work with in production.",
+    "categories": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "ecommerce": "E-commerce",
+      "database": "Database",
+      "tooling": "Tooling"
+    }
   },
   "resume": {
-    "eyebrow": "Professional Profile",
-    "title": "Explore My Professional Background",
-    "description": "Discover an overview of my professional experience, technical skills, and projects. For a more detailed look at my career, download my complete resume.",
-    "download": "Download Full Resume",
-    "downloadLanguage": "Download Resume",
+    "eyebrow": "Resume",
+    "title": "Education & Resume",
+    "description": "Education, languages and the full resume available for download.",
+    "download": "Full Resume",
+    "downloadDescription": "PDF version with experience, technical skills and education, available in English and Portuguese.",
+    "files": {
+      "en-US": "Download Resume"
+    },
     "sections": {
-      "summary": "Professional Summary",
-      "experience": "Professional Experience",
-      "skills": "Technical Skills",
-      "projects": "Projects & Achievements",
       "education": "Education",
       "languages": "Languages"
-    },
-    "summary": "Full Stack Developer with approximately 4 years of experience in web development, specializing in React, TypeScript, and VTEX IO e-commerce solutions. Experienced in building components, services, and middleware, integrating REST and GraphQL APIs, optimizing web performance, and troubleshooting production issues. Background in large-scale projects, including Samsung SDS's international operations, with a focus on scalability, code quality, and continuous application improvement.",
-    "skills": {
-      "frontend": "React, TypeScript, JavaScript, Next.js, HTML5, CSS3",
-      "backend": "Node.js, REST APIs, GraphQL, Services & Middleware",
-      "ecommerce": "VTEX IO, Headless Commerce, VTEX Master Data, E-commerce Integrations",
-      "data": "PostgreSQL, Prisma",
-      "tooling": "Git, ESLint, Prettier, Chrome DevTools, Lighthouse"
-    },
-    "projectsText": "Experience with VTEX IO e-commerce solutions and independent projects, including web performance analysis tools, browser extensions, and applications built with React and TypeScript. Explore the Projects section to learn more.",
-    "currentLanguage": "English"
-  },
-  "contact": {
-    "eyebrow": "Let's Connect",
-    "title": "Have a Challenge in Mind? Let's Talk.",
-    "description": "I'm open to professional connections, software development opportunities, and interesting projects. If you're looking for a developer who values quality, performance, and thoughtful technical solutions, I'd be happy to connect.",
-    "email": "Email",
-    "linkedin": "LinkedIn",
-    "github": "GitHub",
-    "form": {
-      "name": "Your Name",
-      "namePlaceholder": "What should I call you?",
-      "email": "Your Email",
-      "emailPlaceholder": "you@company.com",
-      "message": "Your Message",
-      "messagePlaceholder": "Tell me about your idea, project, or career opportunity...",
-      "send": "Send Message",
-      "note": "Submitting this form will open your email application with a pre-filled message."
-    },
-    "validation": {
-      "name": "Please enter your name.",
-      "email": "Please enter a valid email address.",
-      "message": "Please write a message before continuing."
     }
   },
   "footer": {
-    "tagline": "Building digital solutions with a focus on quality, scalability, and performance.",
-    "navigation": "Navigation",
-    "social": "Connect With Me",
-    "rights": "All rights reserved.",
-    "builtWith": "Built with React, TypeScript, and Tailwind CSS.",
-    "stack": "React · TypeScript · Tailwind CSS"
-  },
-  "profile": {
-    "label": "About the Developer",
-    "availability": "Open to Opportunities",
-    "photoAlt": "Profile photo of {{name}}",
-    "info": {
-      "title": "Professional Information",
-      "experience": "Professional Experience",
-      "location": "Location",
-      "availability": "Professional Availability"
-    },
-    "languages": {
-      "title": "Languages",
-      "pt": "Portuguese",
-      "en": "English"
-    },
-    "skills": {
-      "title": "Technical Skills",
-      "additional": "Additional Skills"
-    }
+    "rights": "All rights reserved."
   },
   "seo": {
-    "title": "Everton Afonso | Full Stack Developer — React, TypeScript & VTEX IO",
-    "description": "Explore the portfolio of Everton Afonso, a Full Stack Developer specializing in React, TypeScript, VTEX IO, API integrations, and web performance optimization. Discover projects, professional experience, and technical expertise."
+    "title": "Everton Afonso | Full Stack Developer — React, Node.js, TypeScript & VTEX IO",
+    "description": "Everton Afonso, Full Stack Developer with 5+ years of experience building e-commerce platforms with React, Next.js, Node.js, TypeScript, GraphQL and VTEX IO."
   }
 }

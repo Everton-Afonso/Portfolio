@@ -1,198 +1,91 @@
-
 {
   "common": {
-    "name": "Everton Afonso",
-    "role": "Desenvolvedor Full Stack",
-    "todo": "Informações em atualização",
-    "skipToContent": "Ir para o conteúdo principal",
-    "language": "Idioma",
-    "scroll": "Role para conhecer meu trabalho"
+    "skipToContent": "Ir para o conteúdo principal"
   },
   "navigation": {
     "home": "Início",
-    "about": "Sobre mim",
-    "projects": "Projetos",
+    "about": "Sobre",
     "experience": "Experiência",
+    "expertise": "Especialidades",
     "skills": "Tecnologias",
     "resume": "Currículo",
-    "contact": "Contato",
     "openMenu": "Abrir menu de navegação",
     "closeMenu": "Fechar menu de navegação",
     "menu": "Menu",
     "primary": "Navegação principal",
     "switchLanguage": "Switch to English",
-    "hire": "Entre em contato"
+    "hire": "Entre em contato",
+    "backToTop": "Voltar ao topo"
+  },
+  "social": {
+    "email": "E-mail"
   },
   "hero": {
-    "badge": "Desenvolvedor Full Stack",
-    "titleLine1": "Transformando desafios em soluções digitais",
-    "titleHighlight": "eficientes e escaláveis.",
-    "description": "Desenvolvedor Full Stack com experiência em aplicações de e-commerce de grande porte. Especializado em React, TypeScript e VTEX IO, atuo no desenvolvimento de soluções, integrações e otimização de performance para criar experiências digitais mais rápidas, estáveis e eficientes.",
-    "primaryCta": "Explorar projetos",
+    "badge": "Desenvolvedor Full Stack · 5+ anos",
+    "titleLine1": "Desenvolvo plataformas de e-commerce rápidas e",
+    "titleHighlight": "escaláveis.",
+    "description": "Mais de 5 anos construindo e otimizando plataformas de e-commerce de grande escala com React, Next.js, Node.js, TypeScript, GraphQL e VTEX IO. Funcionalidades, correções e melhorias de performance entregues em mais de 25 lojas.",
+    "primaryCta": "Ver experiência",
     "secondaryCta": "Baixar currículo",
-    "github": "GitHub",
-    "linkedin": "LinkedIn",
+    "connect": "Contato",
     "codeCardLabel": "developer.config.ts",
-    "terminalLabel": "terminal",
-    "metricsTitle": "Onde gero impacto",
-    "stackLine": "React · TypeScript · VTEX IO · Performance"
-  },
-  "technologies": {
-    "eyebrow": "Stack tecnológica",
-    "title": "Tecnologias que fazem parte do meu dia a dia",
-    "description": "Trabalho com tecnologias e ferramentas que permitem desenvolver aplicações modernas, integrar sistemas e construir soluções escaláveis, priorizando qualidade, manutenção e performance.",
-    "categories": {
-      "frontend": "Desenvolvimento Frontend",
-      "backend": "Desenvolvimento Backend",
-      "ecommerce": "Plataformas de E-commerce",
-      "database": "Banco de Dados",
-      "tooling": "Ferramentas e Desenvolvimento"
-    }
+    "terminalLabel": "terminal"
   },
   "about": {
-    "eyebrow": "Quem sou eu",
+    "eyebrow": "Sobre mim",
     "title": "Muito além de escrever código",
-    "paragraph1": "Sou desenvolvedor Full Stack com aproximadamente 4 anos de experiência em desenvolvimento web, com atuação em projetos de e-commerce e aplicações que exigem escalabilidade, estabilidade e uma boa experiência para o usuário. Minha principal especialidade é o ecossistema React, TypeScript e VTEX IO.",
-    "paragraph2": "Atualmente, atuo na Cadastra, dedicado ao projeto internacional da Samsung SDS. Participo do desenvolvimento e manutenção de componentes, serviços e middlewares, integrações com APIs REST e GraphQL, investigação de incidentes em produção e iniciativas de otimização de performance. Minha experiência também inclui atuação na CoreBiz, desenvolvendo soluções para operações de e-commerce.",
-    "paragraph3": "Gosto de entender os problemas além do código, investigar suas causas e encontrar soluções que façam sentido a longo prazo. Busco evoluir continuamente como desenvolvedor, aprofundando meus conhecimentos em arquitetura de software, backend e engenharia de performance, sempre com foco em entregar soluções confiáveis e bem estruturadas.",
-    "indicators": {
-      "frontend": "Interfaces e aplicações React",
-      "ecommerce": "Soluções para e-commerce",
-      "performance": "Web Performance",
-      "api": "APIs e integrações"
-    },
-    "highlightTitle": "Minha abordagem de desenvolvimento",
-    "highlights": {
-      "quality": "Código limpo, organizado e sustentável",
-      "performance": "Performance e experiência do usuário",
-      "collaboration": "Colaboração, comunicação e evolução contínua",
-      "ownership": "Compromisso com a solução, do código à produção"
-    }
-  },
-  "projects": {
-    "eyebrow": "Projetos e soluções",
-    "title": "Da ideia à implementação",
-    "description": "Uma seleção de projetos profissionais e iniciativas pessoais que demonstram minha experiência na construção de aplicações web, desenvolvimento de ferramentas, integrações e otimização de performance.",
-    "viewCase": "Explorar projeto",
-    "github": "Ver código no GitHub",
-    "live": "Acessar demonstração",
-    "technologies": "Tecnologias utilizadas",
-    "status": {
-      "completed": "Concluído",
-      "in-progress": "Em desenvolvimento"
-    },
-    "categories": {
-      "ecommerce": "E-commerce",
-      "frontend": "Desenvolvimento Frontend",
-      "performance": "Web Performance",
-      "developer-tools": "Ferramentas para Desenvolvedores",
-      "chrome-extension": "Extensão para Chrome",
-      "web-applications": "Aplicações Web"
-    },
-    "inProgress": {
-      "eyebrow": "Em evolução",
-      "title": "O que estou desenvolvendo agora",
-      "description": "Projetos e experimentos em andamento, nos quais exploro novas tecnologias, aprimoro minhas habilidades e transformo ideias em soluções práticas."
+    "paragraph1": "Sou bacharel em Sistemas de Informação pelo IFSULDEMINAS e construí minha carreira no e-commerce. Comecei no front-end, desenvolvendo lojas em VTEX IO para grandes operações na América Latina, e hoje atuo como Full Stack na operação internacional da Samsung SDS. Sou responsável por performance e segurança de 5 contas VTEX da Samsung Argentina, onde melhorei em 20% o carregamento das páginas (LCP e CLS).",
+    "paragraph2": "Gosto de entender o problema antes de escrever código: investigar a causa, propor a solução mais simples que se sustente e acompanhá-la até a produção. Trabalho bem em times multidisciplinares e remotos, em parceria com Produto, UX/UI, QA e Backend.",
+    "factsTitle": "Em resumo",
+    "facts": {
+      "experience": "Experiência",
+      "current": "Atualmente",
+      "location": "Localização",
+      "availability": "Disponibilidade"
     }
   },
   "experience": {
-    "eyebrow": "Minha trajetória",
-    "title": "Experiência que se transforma em soluções",
-    "description": "Minha trajetória profissional envolve o desenvolvimento e a evolução de aplicações de e-commerce, integrações entre sistemas, manutenção de ambientes produtivos e melhorias contínuas de performance e experiência do usuário.",
-    "roleLabel": "Atuação",
-    "periodLabel": "Período",
-    "technologiesLabel": "Tecnologias e ferramentas"
+    "eyebrow": "Trajetória",
+    "title": "Experiência profissional",
+    "description": "Mais de 5 anos desenvolvendo, integrando e otimizando plataformas de e-commerce de grande porte, em mais de 25 lojas.",
+    "technologiesLabel": "Tecnologias"
   },
   "expertise": {
     "eyebrow": "Especialidades",
-    "title": "Como posso contribuir para seu projeto",
-    "description": "Combino desenvolvimento frontend e backend, conhecimento em plataformas de e-commerce e atenção à performance para construir soluções que atendam às necessidades do negócio e ofereçam uma experiência consistente aos usuários.",
-    "itemLabel": "Área de especialização"
+    "title": "Como posso contribuir com o seu time",
+    "description": "Experiência de ponta a ponta em e-commerce: da interface às integrações, com atenção a performance e estabilidade em produção."
   },
-  "performance": {
-    "eyebrow": "Web Performance",
-    "title": "Performance não é um detalhe. É parte da experiência.",
-    "description": "Uma aplicação precisa ir além de funcionar corretamente: ela também deve ser rápida, estável e responsiva. Trabalho na identificação de gargalos, análise de métricas como LCP, CLS e TBT, otimização de recursos JavaScript e CSS e investigação de problemas de carregamento, buscando melhorias mensuráveis na experiência do usuário.",
-    "note": "Resultados e indicadores apresentados com base em medições e análises reais, sem métricas fictícias."
+  "technologies": {
+    "eyebrow": "Stack",
+    "title": "Tecnologias do dia a dia",
+    "description": "As ferramentas com que trabalho em produção.",
+    "categories": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "ecommerce": "E-commerce",
+      "database": "Banco de dados",
+      "tooling": "Ferramentas"
+    }
   },
   "resume": {
-    "eyebrow": "Perfil profissional",
-    "title": "Conheça minha trajetória profissional",
-    "description": "Explore um resumo das minhas experiências, competências técnicas e projetos. Para conhecer minha trajetória em mais detalhes, faça o download do currículo completo.",
-    "download": "Baixar currículo completo",
-    "downloadLanguage": "Baixar currículo",
+    "eyebrow": "Currículo",
+    "title": "Formação e currículo",
+    "description": "Formação acadêmica, idiomas e o currículo completo para download.",
+    "download": "Currículo completo",
+    "downloadDescription": "Versão em PDF com experiências, competências técnicas e formação, disponível em português e inglês.",
+    "files": {
+      "pt-BR": "Baixar currículo"
+    },
     "sections": {
-      "summary": "Resumo profissional",
-      "experience": "Experiência profissional",
-      "skills": "Competências técnicas",
-      "projects": "Projetos e realizações",
-      "education": "Formação acadêmica",
+      "education": "Formação",
       "languages": "Idiomas"
-    },
-    "summary": "Desenvolvedor Full Stack com aproximadamente 4 anos de experiência em desenvolvimento web, especializado em React, TypeScript e soluções de e-commerce com VTEX IO. Experiência no desenvolvimento de componentes, serviços e middlewares, integrações REST e GraphQL, otimização de performance e resolução de problemas em produção. Atuação em projetos de grande porte, incluindo a operação internacional da Samsung SDS, com foco em escalabilidade, qualidade de código e evolução contínua de aplicações.",
-    "skills": {
-      "frontend": "React, TypeScript, JavaScript, Next.js, HTML5, CSS3",
-      "backend": "Node.js, APIs REST, GraphQL, Serviços e Middlewares",
-      "ecommerce": "VTEX IO, Headless Commerce, VTEX Master Data, Integrações de E-commerce",
-      "data": "PostgreSQL, Prisma",
-      "tooling": "Git, ESLint, Prettier, Chrome DevTools, Lighthouse"
-    },
-    "projectsText": "Experiência em soluções de e-commerce com VTEX IO e desenvolvimento de projetos independentes, incluindo ferramentas de análise de performance web, extensões para navegadores e aplicações com React e TypeScript. Conheça os detalhes na seção Projetos.",
-    "currentLanguage": "Português"
-  },
-  "contact": {
-    "eyebrow": "Vamos conversar",
-    "title": "Tem um desafio em mente? Vamos conversar.",
-    "description": "Estou aberto a conexões profissionais, oportunidades de desenvolvimento e projetos interessantes. Se você procura alguém comprometido com qualidade, performance e boas soluções técnicas, será um prazer conversar.",
-    "email": "E-mail",
-    "linkedin": "LinkedIn",
-    "github": "GitHub",
-    "form": {
-      "name": "Seu nome",
-      "namePlaceholder": "Como posso chamar você?",
-      "email": "Seu e-mail",
-      "emailPlaceholder": "voce@empresa.com",
-      "message": "Sua mensagem",
-      "messagePlaceholder": "Conte sobre sua ideia, projeto ou oportunidade profissional...",
-      "send": "Enviar mensagem",
-      "note": "Ao enviar, seu aplicativo de e-mail será aberto com a mensagem preenchida."
-    },
-    "validation": {
-      "name": "Por favor, informe seu nome.",
-      "email": "Informe um endereço de e-mail válido.",
-      "message": "Escreva uma mensagem antes de continuar."
     }
   },
   "footer": {
-    "tagline": "Desenvolvendo soluções digitais com foco em qualidade, escalabilidade e performance.",
-    "navigation": "Navegação",
-    "social": "Conecte-se comigo",
-    "rights": "Todos os direitos reservados.",
-    "builtWith": "Desenvolvido com React, TypeScript e Tailwind CSS.",
-    "stack": "React · TypeScript · Tailwind CSS"
-  },
-  "profile": {
-    "label": "Sobre o desenvolvedor",
-    "availability": "Aberto a oportunidades",
-    "photoAlt": "Foto de perfil de {{name}}",
-    "info": {
-      "title": "Informações profissionais",
-      "experience": "Experiência profissional",
-      "location": "Localização",
-      "availability": "Disponibilidade profissional"
-    },
-    "languages": {
-      "title": "Idiomas",
-      "pt": "Português",
-      "en": "Inglês"
-    },
-    "skills": {
-      "title": "Competências técnicas",
-      "additional": "Outras competências"
-    }
+    "rights": "Todos os direitos reservados."
   },
   "seo": {
-    "title": "Everton Afonso | Desenvolvedor Full Stack — React, TypeScript e VTEX IO",
-    "description": "Conheça o portfólio de Everton Afonso, desenvolvedor Full Stack especializado em React, TypeScript, VTEX IO, integrações de APIs e otimização de performance web. Explore projetos, experiências e competências técnicas."
+    "title": "Everton Afonso | Desenvolvedor Full Stack — React, Node.js, TypeScript e VTEX IO",
+    "description": "Everton Afonso, Desenvolvedor Full Stack com mais de 5 anos de experiência em plataformas de e-commerce com React, Next.js, Node.js, TypeScript, GraphQL e VTEX IO."
   }
 }

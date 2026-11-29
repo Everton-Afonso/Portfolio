@@ -2,9 +2,9 @@ import { useTranslation } from 'react-i18next'
 import type * as React from 'react'
 
 import { Footer } from '@/components/footer/Footer'
-import { FixedSidebarNavigation } from '@/components/navigation/FixedSidebarNavigation'
-import { Header } from '@/components/navigation/Header'
-import { ProfileSidebar } from '@/components/profile/ProfileSidebar'
+import { BackToTopButton } from '@/components/navigation/BackToTopButton'
+import { DesktopHeader } from '@/components/navigation/DesktopHeader'
+import { MobileHeader } from '@/components/navigation/MobileHeader'
 import { useActiveSection } from '@/hooks/useActiveSection'
 import { NAV_IDS } from '@/lib/constants'
 
@@ -32,18 +32,23 @@ export function PortfolioLayout({ children }: PortfolioLayoutProps) {
         {t('common.skipToContent')}
       </a>
 
-      <Header activeId={activeId} className="lg:hidden" />
+      <MobileHeader activeId={activeId} className="lg:hidden" />
 
-      <ProfileSidebar />
+      {/* <ProfileSidebar /> */}
 
-      <div className="lg:pl-[var(--layout-sidebar-left)] xl:pr-[var(--layout-sidebar-right)]">
+      <div>
+        <DesktopHeader activeId={activeId} />
+
         <main id="main" className="mx-auto w-full">
           {children}
         </main>
+        
         <Footer />
       </div>
 
-      <FixedSidebarNavigation activeId={activeId} />
+      {/* <FixedSidebarNavigation activeId={activeId} /> */}
+
+      <BackToTopButton />
     </div>
   )
 }
