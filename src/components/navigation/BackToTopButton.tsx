@@ -23,7 +23,7 @@ export function BackToTopButton({ threshold = 0.5, className }: BackToTopButtonP
     <div
       aria-hidden={!visible}
       className={cn(
-        'group fixed z-40 flex justify-center transition-all duration-500 ease-out motion-reduce:transition-none',
+        'group fixed z-40 flex justify-center transition-[opacity,transform,visibility] duration-500 ease-out-strong',
         'bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-[max(1.5rem,env(safe-area-inset-right))]',
         'sm:bottom-[max(2rem,env(safe-area-inset-bottom))] sm:right-[max(2rem,env(safe-area-inset-right))]',
         visible
@@ -36,9 +36,12 @@ export function BackToTopButton({ threshold = 0.5, className }: BackToTopButtonP
         href="#home"
         tabIndex={visible ? undefined : -1}
         aria-label={label}
-        className="flex size-11 items-center justify-center rounded-full border border-border bg-background text-foreground shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-primary-soft hover:text-accent-text"
+        className="group/top flex size-11 items-center justify-center rounded-full bg-foreground text-background shadow-card transition-[background-color,transform] duration-200 hover:bg-foreground/85 active:scale-[0.94]"
       >
-        <ArrowUp className="size-5" aria-hidden />
+        <ArrowUp
+          className="size-5 transition-transform duration-300 ease-out-strong group-hover/top:-translate-y-0.5"
+          aria-hidden
+        />
       </a>
 
       <span

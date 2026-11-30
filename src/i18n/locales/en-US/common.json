@@ -28,8 +28,9 @@
     "primaryCta": "View Experience",
     "secondaryCta": "Download Resume",
     "connect": "Contact",
-    "codeCardLabel": "developer.config.ts",
-    "terminalLabel": "terminal"
+    "location": "Machado, MG · Brazil",
+    "localTime": "Local time",
+    "statsLabel": "By the numbers"
   },
   "about": {
     "eyebrow": "About Me",
@@ -82,7 +83,11 @@
     }
   },
   "footer": {
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "titleLine1": "Let's build something",
+    "titleHighlight": "together.",
+    "description": "Open to new remote opportunities and conversations about e-commerce, performance and integrations.",
+    "emailLabel": "Send an e-mail to"
   },
   "seo": {
     "title": "Everton Afonso | Full Stack Developer — React, Node.js, TypeScript & VTEX IO",

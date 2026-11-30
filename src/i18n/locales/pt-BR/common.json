@@ -28,8 +28,9 @@
     "primaryCta": "Ver experiência",
     "secondaryCta": "Baixar currículo",
     "connect": "Contato",
-    "codeCardLabel": "developer.config.ts",
-    "terminalLabel": "terminal"
+    "location": "Machado, MG · Brasil",
+    "localTime": "Horário local",
+    "statsLabel": "Em números"
   },
   "about": {
     "eyebrow": "Sobre mim",
@@ -82,7 +83,11 @@
     }
   },
   "footer": {
-    "rights": "Todos os direitos reservados."
+    "rights": "Todos os direitos reservados.",
+    "titleLine1": "Vamos construir algo",
+    "titleHighlight": "juntos.",
+    "description": "Aberto a novas oportunidades remotas e a conversas sobre e-commerce, performance e integrações.",
+    "emailLabel": "Enviar e-mail para"
   },
   "seo": {
     "title": "Everton Afonso | Desenvolvedor Full Stack — React, Node.js, TypeScript e VTEX IO",

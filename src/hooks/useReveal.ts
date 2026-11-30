@@ -37,7 +37,7 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(delay = 0): Re
               } else {
                 setVisible(true)
               }
-              
+
               observer.unobserve(entry.target)
             }
           }

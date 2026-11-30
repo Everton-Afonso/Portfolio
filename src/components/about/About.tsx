@@ -1,80 +1,52 @@
-import { Briefcase, Building2, Clock, MapPin, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { Reveal } from '@/components/layout/Reveal'
-import { Section } from '@/components/layout/Section'
+import { Section, SectionBody } from '@/components/layout/Section'
 import { SectionHeading } from '@/components/layout/SectionHeading'
 import { profileFacts } from '@/data/profile'
 import { useLocalizedText } from '@/hooks/useLocalization'
-import type { ProfileFactId } from '@/types/profile'
-
-const FACT_ICONS: Record<ProfileFactId, LucideIcon> = {
-  experience: Briefcase,
-  current: Building2,
-  location: MapPin,
-  availability: Clock,
-}
-
-const PARAGRAPHS = ['paragraph1', 'paragraph2'] as const
 
 export function About() {
   const { t } = useTranslation()
   const localized = useLocalizedText()
 
   return (
-    <Section id="about" surface>
-      <div className="mx-auto grid w-full max-w-[1400px] gap-10 px-4 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-        <div>
-          <SectionHeading eyebrow={t('about.eyebrow')} title={t('about.title')} className="mb-8" />
+    <Section id="about">
+      <SectionHeading index="01" eyebrow={t('about.eyebrow')} title={t('about.title')} />
 
-          <Reveal delay={80} className="flex flex-col gap-4">
-            {PARAGRAPHS.map((key) => (
-              <p key={key} className="text-base leading-relaxed text-muted-foreground text-justify md:text-lg">
-                {t(`about.${key}`)}
-              </p>
-            ))}
+      <SectionBody>
+        <Reveal>
+          <p className="max-w-[44ch] text-pretty text-lead text-foreground">
+            {t('about.paragraph1')}
+          </p>
+        </Reveal>
+
+        <div className="mt-14 grid gap-14 md:mt-20 md:grid-cols-2 md:gap-8">
+          <Reveal delay={100}>
+            <p className="max-w-[52ch] text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
+              {t('about.paragraph2')}
+            </p>
+          </Reveal>
+
+          <Reveal delay={200}>
+            <p className="label-mono text-muted-foreground">{t('about.factsTitle')}</p>
+
+            <dl className="mt-5 border-b border-border">
+              {profileFacts.map(({ id, value }) => (
+                <div
+                  key={id}
+                  className="grid grid-cols-[7.5rem_1fr] items-baseline gap-4 border-t border-border py-4"
+                >
+                  <dt className="label-mono text-muted-foreground">{t(`about.facts.${id}`)}</dt>
+                  <dd className="text-[0.9375rem] leading-relaxed text-foreground">
+                    {localized(value)}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </Reveal>
         </div>
-
-        <Reveal delay={200}>
-          <div className="relative rounded-2xl border border-border bg-card p-6 shadow-card md:p-8">
-            <div
-              aria-hidden
-              className="absolute -right-3 -top-3 size-8 rotate-[26deg] border-2 border-primary/70 max-lg:-right-1"
-            />
-
-            <p className="font-display text-lg font-extrabold text-foreground">
-              {t('about.factsTitle')}
-            </p>
-
-            <dl className="mt-6 flex flex-col gap-5">
-              {profileFacts.map(({ id, value }) => {
-                const Icon = FACT_ICONS[id]
-
-                return (
-                  <div key={id} className="flex items-start gap-3">
-                    <span
-                      aria-hidden
-                      className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-accent-text"
-                    >
-                      <Icon className="size-4" />
-                    </span>
-
-                    <div className="flex flex-col gap-0.5">
-                      <dt className="text-xs font-semibold uppercase tracking-wider text-accent-text">
-                        {t(`about.facts.${id}`)}
-                      </dt>
-                      <dd className="text-sm leading-relaxed text-foreground/80">
-                        {localized(value)}
-                      </dd>
-                    </div>
-                  </div>
-                )
-              })}
-            </dl>
-          </div>
-        </Reveal>
-      </div>
+      </SectionBody>
     </Section>
   )
 }

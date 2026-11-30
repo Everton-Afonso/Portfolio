@@ -1,51 +1,67 @@
 import { useTranslation } from 'react-i18next'
 
 import { RevealItem } from '@/components/layout/Reveal'
-import { Section } from '@/components/layout/Section'
+import { Section, SectionBody } from '@/components/layout/Section'
 import { SectionHeading } from '@/components/layout/SectionHeading'
 import { technologies } from '@/data/technologies'
+import type { Technology, TechnologyCategory } from '@/types/technology'
+
+/** Groups the stack by category, keeping the order the data defines. */
+const GROUPS = technologies.reduce<[TechnologyCategory, Technology[]][]>((groups, technology) => {
+  const group = groups.find(([category]) => category === technology.category)
+
+  if (group) group[1].push(technology)
+  else groups.push([technology.category, [technology]])
+
+  return groups
+}, [])
 
 export function Technologies() {
   const { t } = useTranslation()
 
   return (
     <Section id="skills">
-      <div className="mx-auto w-full max-w-[1400px] px-4">
-        <SectionHeading
-          eyebrow={t('technologies.eyebrow')}
-          title={t('technologies.title')}
-          description={t('technologies.description')}
-          align="center"
-          className="mb-8 md:mb-10"
-        />
+      <SectionHeading
+        index="04"
+        eyebrow={t('technologies.eyebrow')}
+        title={t('technologies.title')}
+        description={t('technologies.description')}
+      />
 
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-6">
-          {technologies.map((technology, index) => (
+      <SectionBody>
+        <ul className="border-b border-border">
+          {GROUPS.map(([category, items], index) => (
             <RevealItem
-              key={technology.id}
-              delay={(index % 6) * 60}
-              className="group flex h-full items-center gap-3 rounded-xl border border-border bg-card p-4 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-card"
+              key={category}
+              delay={index * 70}
+              className="grid gap-4 border-t border-border py-7 md:grid-cols-[11rem_1fr] md:gap-10 md:py-9"
             >
-              <span
-                aria-hidden
-                className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary-soft font-display text-sm font-extrabold text-accent-text transition-colors group-hover:bg-primary group-hover:text-white"
-              >
-                {technology.mark}
-              </span>
-
-              <span className="min-w-0">
-                <span className="block truncate font-display text-sm font-bold text-foreground">
-                  {technology.name}
+              <p className="label-mono flex items-baseline gap-2 text-muted-foreground md:pt-2">
+                <span>{t(`technologies.categories.${category}`)}</span>
+                <span className="text-accent-text tabular-nums">
+                  ({String(items.length).padStart(2, '0')})
                 </span>
+              </p>
 
-                <span className="block truncate text-[11px] uppercase tracking-wider text-muted-foreground">
-                  {t(`technologies.categories.${technology.category}`)}
-                </span>
-              </span>
+              <ul className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                {items.map((technology, itemIndex) => (
+                  <li
+                    key={technology.id}
+                    className="font-display text-3xl font-medium leading-tight tracking-[-0.035em] text-foreground md:text-4xl"
+                  >
+                    {technology.name}
+                    {itemIndex < items.length - 1 ? (
+                      <span aria-hidden className="ml-3 font-serif font-normal text-border">
+                        /
+                      </span>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
             </RevealItem>
           ))}
         </ul>
-      </div>
+      </SectionBody>
     </Section>
   )
 }

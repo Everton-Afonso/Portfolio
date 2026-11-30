@@ -42,7 +42,7 @@ export function PortfolioLayout({ children }: PortfolioLayoutProps) {
         <main id="main" className="mx-auto w-full">
           {children}
         </main>
-        
+
         <Footer />
       </div>
 

@@ -1,4 +1,3 @@
-import { Globe } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { useLocale } from '@/hooks/useLocalization'
@@ -10,6 +9,10 @@ interface LanguageSwitcherProps {
   className?: string
 }
 
+/**
+ * Two-state toggle: both languages are visible, the active one is inked.
+ * Shows where you are and where you'll go in a single glance.
+ */
 export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
   const { t } = useTranslation()
   const [locale, setLocale] = useLocale()
@@ -20,15 +23,34 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
     <button
       type="button"
       onClick={() => setLocale(nextLocale as Locale)}
-      aria-label={`${t('navigation.switchLanguage')}`}
+      aria-label={t('navigation.switchLanguage')}
       className={cn(
-        'inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs font-semibold uppercase tracking-wider text-foreground transition-colors hover:border-foreground/30',
+        'group relative inline-flex h-9 items-center rounded-full border border-foreground/15 p-0.5 font-mono text-[0.6875rem] uppercase tracking-[0.08em] transition-[border-color,transform] duration-200 hover:border-foreground/40 active:scale-[0.96]',
         className,
       )}
     >
-      <Globe className="size-3.5 text-accent-text" aria-hidden />
-
-      <span aria-hidden>{locale === 'pt-BR' ? 'PT' : 'EN'}</span>
+      {/* Sliding thumb under the active language. */}
+      <span
+        aria-hidden
+        className={cn(
+          'absolute bottom-0.5 left-0.5 top-0.5 w-[calc(50%-2px)] rounded-full bg-foreground transition-transform duration-300 ease-out-strong',
+          locale === 'en-US' && 'translate-x-full',
+        )}
+      />
+      {LOCALES.map((item) => (
+        <span
+          key={item}
+          aria-hidden
+          className={cn(
+            'relative z-10 w-9 text-center transition-colors duration-300',
+            item === locale
+              ? 'text-background'
+              : 'text-muted-foreground group-hover:text-foreground',
+          )}
+        >
+          {item === 'pt-BR' ? 'PT' : 'EN'}
+        </span>
+      ))}
     </button>
   )
 }
