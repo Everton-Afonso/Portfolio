@@ -21,18 +21,15 @@ export function MobileHeader({ activeId, className }: HeaderProps) {
   return (
     <header
       className={cn(
-        'sticky top-0 z-40 w-full transition-all duration-300',
+        'sticky top-0 z-40 w-full border-b transition-[background-color,border-color] duration-250 ease-out',
         scrolled
-          ? 'border-b border-border bg-background/85 shadow-soft backdrop-blur-md'
-          : 'border-b border-transparent bg-background/60 backdrop-blur-sm',
+          ? 'border-foreground/10 bg-background/80 backdrop-blur-xl backdrop-saturate-150'
+          : 'border-transparent bg-background/0',
         className,
       )}
     >
-      <div className="container flex h-16 items-center justify-between gap-4 md:h-20 max-w-[1400px] px-4">
-        <a
-          href="#home"
-          className="font-display text-base font-extrabold tracking-tight text-foreground md:text-lg"
-        >
+      <div className="mx-auto flex h-16 w-full max-w-[1400px] items-center justify-between gap-4 px-4 md:px-8">
+        <a href="#home" className="text-[15px] font-semibold tracking-[-0.02em] text-foreground">
           {SITE.name.split(' ')[0]}
           <span className="text-primary" aria-hidden>
             .
@@ -51,7 +48,7 @@ export function MobileHeader({ activeId, className }: HeaderProps) {
             <a href={`mailto:${CONTACT.email}`}>
               {t('navigation.hire')}
 
-              <ArrowUpRight aria-hidden />
+              <ArrowUpRight className="nudge nudge-diag" aria-hidden />
             </a>
           </Button>
 

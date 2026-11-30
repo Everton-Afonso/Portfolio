@@ -4,14 +4,21 @@ import { useReveal } from '@/hooks/useReveal'
 import { cn } from '@/lib/utils'
 
 interface RevealProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Delay in ms. Keep it short and non-uniform across a group. */
   delay?: number
 }
 
-export function Reveal({ delay = 0, className, children, ...props }: RevealProps) {
-  const { ref, visible } = useReveal<HTMLDivElement>(delay)
+export function Reveal({ delay = 0, className, style, children, ...props }: RevealProps) {
+  const { ref, visible } = useReveal()
 
   return (
-    <div ref={ref} data-visible={visible} className={cn('reveal', className)} {...props}>
+    <div
+      ref={ref}
+      data-visible={visible}
+      className={cn('reveal', className)}
+      style={delay ? { transitionDelay: `${delay}ms`, ...style } : style}
+      {...props}
+    >
       {children}
     </div>
   )
@@ -24,11 +31,17 @@ interface RevealItemProps extends React.LiHTMLAttributes<HTMLLIElement> {
 /**
  * List item with the same reveal animation — keeps `<ul>`/`<ol>` semantics valid.
  */
-export function RevealItem({ delay = 0, className, children, ...props }: RevealItemProps) {
-  const { ref, visible } = useReveal<HTMLLIElement>(delay)
+export function RevealItem({ delay = 0, className, style, children, ...props }: RevealItemProps) {
+  const { ref, visible } = useReveal()
 
   return (
-    <li ref={ref} data-visible={visible} className={cn('reveal', className)} {...props}>
+    <li
+      ref={ref}
+      data-visible={visible}
+      className={cn('reveal', className)}
+      style={delay ? { transitionDelay: `${delay}ms`, ...style } : style}
+      {...props}
+    >
       {children}
     </li>
   )

@@ -1,50 +1,69 @@
 import { useTranslation } from 'react-i18next'
 
-import { RevealItem } from '@/components/layout/Reveal'
+import { Reveal } from '@/components/layout/Reveal'
 import { Section } from '@/components/layout/Section'
 import { SectionHeading } from '@/components/layout/SectionHeading'
 import { technologies } from '@/data/technologies'
+import { staggerDelay } from '@/lib/motion'
+import type { TechnologyCategory } from '@/types/technology'
 
+const CATEGORY_ORDER: readonly TechnologyCategory[] = [
+  'frontend',
+  'backend',
+  'ecommerce',
+  'database',
+  'tooling',
+]
+
+/**
+ * The stack as a typographic index grouped by category, instead of a wall of
+ * identical tiles. The five columns enter together as one short wave.
+ */
 export function Technologies() {
   const { t } = useTranslation()
 
+  const groups = CATEGORY_ORDER.map((category) => ({
+    category,
+    items: technologies.filter((technology) => technology.category === category),
+  })).filter((group) => group.items.length > 0)
+
   return (
     <Section id="skills">
-      <div className="mx-auto w-full max-w-[1400px] px-4">
+      <div className="mx-auto w-full max-w-[1400px] px-4 md:px-8">
         <SectionHeading
+          index={4}
           eyebrow={t('technologies.eyebrow')}
           title={t('technologies.title')}
           description={t('technologies.description')}
-          align="center"
-          className="mb-8 md:mb-10"
         />
 
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-6">
-          {technologies.map((technology, index) => (
-            <RevealItem
-              key={technology.id}
-              delay={(index % 6) * 60}
-              className="group flex h-full items-center gap-3 rounded-xl border border-border bg-card p-4 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-card"
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-3 lg:grid-cols-5 lg:gap-x-10">
+          {groups.map(({ category, items }, index) => (
+            <Reveal
+              key={category}
+              delay={staggerDelay(index, groups.length, 200)}
+              className="flex flex-col"
             >
-              <span
-                aria-hidden
-                className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary-soft font-display text-sm font-extrabold text-accent-text transition-colors group-hover:bg-primary group-hover:text-white"
-              >
-                {technology.mark}
-              </span>
-
-              <span className="min-w-0">
-                <span className="block truncate font-display text-sm font-bold text-foreground">
-                  {technology.name}
+              <p className="label flex items-baseline justify-between border-b border-foreground/15 pb-3 text-foreground">
+                {t(`technologies.categories.${category}`)}
+                <span className="tabular text-muted-foreground">
+                  {String(items.length).padStart(2, '0')}
                 </span>
+              </p>
 
-                <span className="block truncate text-[11px] uppercase tracking-wider text-muted-foreground">
-                  {t(`technologies.categories.${technology.category}`)}
-                </span>
-              </span>
-            </RevealItem>
+              <ul className="mt-4 flex flex-col gap-2.5">
+                {items.map((technology) => (
+                  <li
+                    key={technology.id}
+                    className="text-lg font-medium tracking-[-0.015em] text-foreground md:text-xl"
+                  >
+                    {technology.name}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           ))}
-        </ul>
+        </div>
       </div>
     </Section>
   )

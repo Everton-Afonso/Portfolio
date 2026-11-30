@@ -24,7 +24,7 @@ export function SocialLinks({ className }: SocialLinksProps) {
           rel={id !== 'email' ? 'noreferrer noopener' : undefined}
           aria-label={label}
           title={label}
-          className="inline-flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          className="inline-flex size-9 items-center justify-center rounded-full border border-transparent text-muted-foreground transition-[transform,color,border-color] duration-160 ease-out hover:border-foreground/15 hover:text-foreground active:scale-[0.94]"
         >
           <Icon className="size-4" aria-hidden />
         </a>

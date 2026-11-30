@@ -23,12 +23,12 @@ export function BackToTopButton({ threshold = 0.5, className }: BackToTopButtonP
     <div
       aria-hidden={!visible}
       className={cn(
-        'group fixed z-40 flex justify-center transition-all duration-500 ease-out motion-reduce:transition-none',
+        'group fixed z-40 flex justify-center transition-[opacity,transform,visibility] duration-250 ease-out motion-reduce:transform-none',
         'bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-[max(1.5rem,env(safe-area-inset-right))]',
         'sm:bottom-[max(2rem,env(safe-area-inset-bottom))] sm:right-[max(2rem,env(safe-area-inset-right))]',
         visible
           ? 'visible translate-y-0 scale-100 opacity-100'
-          : 'pointer-events-none invisible translate-y-4 scale-75 opacity-0',
+          : 'pointer-events-none invisible translate-y-2 scale-95 opacity-0',
         className,
       )}
     >
@@ -36,14 +36,14 @@ export function BackToTopButton({ threshold = 0.5, className }: BackToTopButtonP
         href="#home"
         tabIndex={visible ? undefined : -1}
         aria-label={label}
-        className="flex size-11 items-center justify-center rounded-full border border-border bg-background text-foreground shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-primary-soft hover:text-accent-text"
+        className="flex size-11 items-center justify-center rounded-full bg-foreground text-background shadow-card-hover transition-transform duration-160 ease-out active:scale-[0.94]"
       >
         <ArrowUp className="size-5" aria-hidden />
       </a>
 
       <span
         aria-hidden
-        className="pointer-events-none absolute right-full top-1/2 mr-3 -translate-x-1 -translate-y-1/2 whitespace-nowrap rounded-md bg-foreground px-2.5 py-1.5 text-xs font-medium text-background opacity-0 shadow-card transition-all duration-200 group-focus-within:translate-x-0 group-focus-within:opacity-100 group-hover:translate-x-0 group-hover:opacity-100"
+        className="pointer-events-none absolute right-full top-1/2 mr-3 origin-right -translate-y-1/2 scale-[0.97] whitespace-nowrap rounded-full bg-foreground px-3 py-1.5 text-xs font-medium text-background opacity-0 shadow-card transition-[opacity,transform] duration-160 ease-out group-focus-within:scale-100 group-focus-within:opacity-100 [@media(hover:hover)]:group-hover:scale-100 [@media(hover:hover)]:group-hover:opacity-100"
       >
         {label}
       </span>

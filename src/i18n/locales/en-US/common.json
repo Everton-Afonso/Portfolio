@@ -28,8 +28,25 @@
     "primaryCta": "View Experience",
     "secondaryCta": "Download Resume",
     "connect": "Contact",
-    "codeCardLabel": "developer.config.ts",
-    "terminalLabel": "terminal"
+    "location": "Minas Gerais, Brazil",
+    "metrics": {
+      "years": {
+        "value": "5+",
+        "label": "years building e-commerce"
+      },
+      "stores": {
+        "value": "25+",
+        "label": "storefronts shipped to production"
+      },
+      "performance": {
+        "value": "20%",
+        "label": "faster page loads (LCP/CLS)"
+      },
+      "current": {
+        "value": "Samsung",
+        "label": "current project, via Cadastra"
+      }
+    }
   },
   "about": {
     "eyebrow": "About Me",
@@ -48,7 +65,8 @@
     "eyebrow": "Career",
     "title": "Professional Experience",
     "description": "5+ years building, integrating and optimizing large-scale e-commerce platforms across 25+ storefronts.",
-    "technologiesLabel": "Technologies"
+    "technologiesLabel": "Technologies",
+    "current": "Current"
   },
   "expertise": {
     "eyebrow": "Expertise",
@@ -82,7 +100,14 @@
     }
   },
   "footer": {
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "eyebrow": "Contact",
+    "title": "Have a project in mind? Let's",
+    "titleAccent": "talk.",
+    "copy": "Copy email",
+    "copied": "Copied",
+    "basedIn": "Based in",
+    "localTime": "Local time"
   },
   "seo": {
     "title": "Everton Afonso | Full Stack Developer — React, Node.js, TypeScript & VTEX IO",

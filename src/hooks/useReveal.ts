@@ -6,56 +6,42 @@ type RevealState = {
 }
 
 /**
- * Reveals elements with the `reveal` class once they enter the viewport.
- * Respects `prefers-reduced-motion` through CSS.
+ * Flags an element as visible once it enters the viewport (one-shot).
+ * Timing lives in CSS (`.reveal` + `transition-delay`), so it stays on the
+ * compositor and respects `prefers-reduced-motion`.
  */
-export function useReveal<T extends HTMLElement = HTMLDivElement>(delay = 0): RevealState {
+export function useReveal(): RevealState {
   const [visible, setVisible] = useState(false)
-  const nodeRef = useRef<T | null>(null)
   const observerRef = useRef<IntersectionObserver | null>(null)
 
-  const ref = useCallback(
-    (node: HTMLElement | null) => {
-      nodeRef.current = node as T | null
+  const ref = useCallback((node: HTMLElement | null) => {
+    observerRef.current?.disconnect()
 
-      if (!node) return
+    if (!node) return
 
-      if (typeof IntersectionObserver === 'undefined') {
-        setVisible(true)
+    if (typeof IntersectionObserver === 'undefined') {
+      setVisible(true)
 
-        return
-      }
-
-      observerRef.current?.disconnect()
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              if (delay > 0) {
-                window.setTimeout(() => setVisible(true), delay)
-              } else {
-                setVisible(true)
-              }
-              
-              observer.unobserve(entry.target)
-            }
-          }
-        },
-        { threshold: 0.15, rootMargin: '0px 0px -40px 0px' },
-      )
-
-      observer.observe(node)
-      observerRef.current = observer
-    },
-    [delay],
-  )
-
-  useEffect(() => {
-    return () => {
-      observerRef.current?.disconnect()
+      return
     }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setVisible(true)
+            observer.disconnect()
+          }
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
+    )
+
+    observer.observe(node)
+    observerRef.current = observer
   }, [])
+
+  useEffect(() => () => observerRef.current?.disconnect(), [])
 
   return { ref, visible }
 }

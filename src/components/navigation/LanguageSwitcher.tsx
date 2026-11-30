@@ -22,11 +22,11 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
       onClick={() => setLocale(nextLocale as Locale)}
       aria-label={`${t('navigation.switchLanguage')}`}
       className={cn(
-        'inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs font-semibold uppercase tracking-wider text-foreground transition-colors hover:border-foreground/30',
+        'inline-flex h-9 items-center gap-1.5 rounded-full border border-foreground/15 px-3 font-mono text-[11px] font-medium uppercase tracking-label text-foreground transition-[transform,border-color] duration-160 ease-out hover:border-foreground/40 active:scale-[0.97]',
         className,
       )}
     >
-      <Globe className="size-3.5 text-accent-text" aria-hidden />
+      <Globe className="size-3.5 text-muted-foreground" aria-hidden />
 
       <span aria-hidden>{locale === 'pt-BR' ? 'PT' : 'EN'}</span>
     </button>

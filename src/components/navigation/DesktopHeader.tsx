@@ -1,10 +1,11 @@
-import { Download } from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
+import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { LanguageSwitcher } from '@/components/navigation/LanguageSwitcher'
 import { useLocale } from '@/hooks/useLocalization'
-import { NAV_ITEMS, RESUME_FILES, SITE } from '@/lib/constants'
 import { useScrolled } from '@/hooks/useScrolled'
+import { NAV_ITEMS, RESUME_FILES, SITE } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 
 interface DesktopHeaderProps {
@@ -13,9 +14,87 @@ interface DesktopHeaderProps {
 }
 
 /**
- * Desktop-only top bar (from `lg`). Sticky inside the content column so it
- * always lines up with the space between the fixed sidebars. Transparent at
- * the top of the page, gains a blurred background + border once scrolled.
+ * Active-section indicator (Emil Kowalski's "tabs with perfect color
+ * transitions"): the nav list is duplicated and styled as active, then the
+ * copy is clipped so only the active item shows. Moving the clip moves the
+ * pill and swaps the text colour in one motion — no per-link colour timing.
+ */
+function NavIndicator({ activeId }: { activeId: string }) {
+  const { t, i18n } = useTranslation()
+  const listRef = useRef<HTMLUListElement>(null)
+  const [clip, setClip] = useState<string>('inset(0 100% 0 0 round 999px)')
+  const [ready, setReady] = useState(false)
+
+  const measure = useCallback(() => {
+    const list = listRef.current
+    const item = list?.querySelector<HTMLElement>(`[data-id="${activeId}"]`)
+
+    if (!list || !item) return
+
+    const left = item.offsetLeft
+    const right = list.offsetWidth - (left + item.offsetWidth)
+
+    setClip(`inset(0 ${right}px 0 ${left}px round 999px)`)
+  }, [activeId])
+
+  useLayoutEffect(() => {
+    measure()
+
+    // Enable the transition only after the first placement, so the pill
+    // doesn't sweep in from the left edge on page load.
+    const frame = requestAnimationFrame(() => setReady(true))
+
+    window.addEventListener('resize', measure)
+    void document.fonts?.ready.then(measure)
+
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('resize', measure)
+    }
+  }, [measure, i18n.language])
+
+  const linkClass = 'block whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px]'
+
+  return (
+    <nav aria-label={t('navigation.primary')} className="relative">
+      <ul ref={listRef} className="flex items-center">
+        {NAV_ITEMS.map(({ id, labelKey }) => (
+          <li key={id} data-id={id}>
+            <a
+              href={`#${id}`}
+              aria-current={activeId === id ? 'true' : undefined}
+              className={cn(
+                linkClass,
+                'text-muted-foreground transition-colors duration-160 ease-out hover:text-foreground',
+              )}
+            >
+              {t(labelKey)}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <ul
+        aria-hidden
+        className={cn(
+          'pointer-events-none absolute inset-0 flex items-center',
+          ready && 'transition-[clip-path] duration-250 ease-out motion-reduce:transition-none',
+        )}
+        style={{ clipPath: clip }}
+      >
+        {NAV_ITEMS.map(({ id, labelKey }) => (
+          <li key={id}>
+            <span className={cn(linkClass, 'bg-foreground text-background')}>{t(labelKey)}</span>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+/**
+ * Desktop-only top bar (from `lg`). Transparent at the top of the page, gains
+ * a blurred paper background and a hairline once scrolled.
  */
 export function DesktopHeader({ activeId, className }: DesktopHeaderProps) {
   const { t } = useTranslation()
@@ -25,63 +104,37 @@ export function DesktopHeader({ activeId, className }: DesktopHeaderProps) {
   return (
     <header
       className={cn(
-        'sticky top-0 z-40 hidden w-full border-b transition-[background-color,border-color,backdrop-filter] duration-300 lg:block',
+        'sticky top-0 z-40 hidden w-full border-b transition-[background-color,border-color] duration-250 ease-out lg:block',
         scrolled
-          ? 'border-border bg-background/80 backdrop-blur-md'
+          ? 'border-foreground/10 bg-background/75 backdrop-blur-xl backdrop-saturate-150'
           : 'border-transparent bg-transparent',
         className,
       )}
     >
-      <div className="mx-auto flex h-16 w-full max-w-[1400px] items-center justify-between gap-6 px-8">
-        <a href="#home" className="group flex shrink-0 items-center gap-2.5">
-          <span className="font-display text-xl font-extrabold tracking-tight text-foreground">
+      <div className="mx-auto grid h-16 w-full max-w-[1400px] grid-cols-[1fr_auto_1fr] items-center gap-6 px-8">
+        <a href="#home" className="group flex w-fit items-baseline gap-3">
+          <span className="text-[15px] font-semibold tracking-[-0.02em] text-foreground">
             {SITE.name.split(' ')[0]}
-            <span
-              className="text-primary transition-colors group-hover:text-foreground"
-              aria-hidden
-            >
+            <span className="text-primary" aria-hidden>
               .
             </span>
             Dev
           </span>
+          <span className="label hidden xl:inline">{t('hero.badge').split('·')[0].trim()}</span>
         </a>
 
-        <nav aria-label={t('navigation.primary')}>
-          <ul className="flex items-center gap-1">
-            {NAV_ITEMS.map(({ id, labelKey }) => {
-              const active = activeId === id
+        <NavIndicator activeId={activeId} />
 
-              return (
-                <li key={id}>
-                  <a
-                    href={`#${id}`}
-                    aria-current={active ? 'true' : undefined}
-                    className={cn(
-                      'relative block whitespace-nowrap rounded-full px-3.5 py-2 text-sm transition-colors',
-                      active
-                        ? 'bg-primary font-medium text-white'
-                        : 'text-muted-foreground hover:text-foreground',
-                    )}
-                  >
-                    {t(labelKey)}
-                  </a>
-                </li>
-              )
-            })}
-          </ul>
-        </nav>
-
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex items-center justify-end gap-2">
           <LanguageSwitcher />
 
           <a
             href={RESUME_FILES[locale]}
             download
-            className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm text-foreground transition-colors hover:border-primary/60 hover:text-accent-text"
+            className="group inline-flex h-9 items-center gap-1.5 rounded-full border border-foreground/15 px-4 text-[13px] text-foreground transition-[transform,border-color] duration-160 ease-out hover:border-foreground/40 active:scale-[0.97]"
           >
-            <Download className="size-3.5" aria-hidden />
-
             {t('navigation.resume')}
+            <ArrowDown className="nudge nudge-down size-3.5" aria-hidden />
           </a>
         </div>
       </div>

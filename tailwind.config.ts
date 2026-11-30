@@ -44,13 +44,36 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
-        display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Geist', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['Geist', 'system-ui', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       fontSize: {
-        'display-xl': ['4rem', { lineHeight: '1.05', letterSpacing: '-0.03em' }],
-        'display-lg': ['3rem', { lineHeight: '1.1', letterSpacing: '-0.025em' }],
-        'display-md': ['2.25rem', { lineHeight: '1.15', letterSpacing: '-0.02em' }],
+        // Fluid display scale: tight tracking and leading, medium weight.
+        'display-2xl': [
+          'clamp(2.75rem, 7.2vw, 7rem)',
+          { lineHeight: '0.96', letterSpacing: '-0.045em' },
+        ],
+        'display-xl': [
+          'clamp(2.25rem, 5vw, 4.5rem)',
+          { lineHeight: '1', letterSpacing: '-0.04em' },
+        ],
+        'display-lg': [
+          'clamp(1.875rem, 3.4vw, 3rem)',
+          { lineHeight: '1.05', letterSpacing: '-0.035em' },
+        ],
+        'display-md': [
+          'clamp(1.5rem, 2.2vw, 2rem)',
+          { lineHeight: '1.12', letterSpacing: '-0.025em' },
+        ],
+        wordmark: [
+          'clamp(3rem, 13.2vw, 12.5rem)',
+          { lineHeight: '0.82', letterSpacing: '-0.06em' },
+        ],
+      },
+      letterSpacing: {
+        label: '0.14em',
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -58,27 +81,21 @@ export default {
         sm: 'calc(var(--radius) - 0.5rem)',
       },
       boxShadow: {
-        card: '0 1px 2px rgb(16 16 20 / 0.04), 0 12px 32px -16px rgb(16 16 20 / 0.12)',
-        'card-hover': '0 2px 4px rgb(16 16 20 / 0.05), 0 24px 48px -20px rgb(16 16 20 / 0.18)',
-        soft: '0 1px 2px rgb(16 16 20 / 0.05)',
+        card: '0 1px 1px rgb(20 16 12 / 0.03), 0 8px 24px -12px rgb(20 16 12 / 0.12)',
+        'card-hover': '0 1px 2px rgb(20 16 12 / 0.04), 0 24px 48px -24px rgb(20 16 12 / 0.22)',
+        soft: '0 1px 2px rgb(20 16 12 / 0.05)',
+      },
+      transitionTimingFunction: {
+        // Emil Kowalski's strong curves — the built-in CSS easings are too weak.
+        out: 'cubic-bezier(0.23, 1, 0.32, 1)',
+        'in-out': 'cubic-bezier(0.77, 0, 0.175, 1)',
+        drawer: 'cubic-bezier(0.32, 0.72, 0, 1)',
+      },
+      transitionDuration: {
+        160: '160ms',
+        250: '250ms',
       },
       keyframes: {
-        'fade-in': {
-          from: { opacity: '0' },
-          to: { opacity: '1' },
-        },
-        'slide-up': {
-          from: { opacity: '0', transform: 'translateY(16px)' },
-          to: { opacity: '1', transform: 'translateY(0)' },
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-8px)' },
-        },
-        marquee: {
-          from: { transform: 'translateX(0)' },
-          to: { transform: 'translateX(-50%)' },
-        },
         'overlay-in': {
           from: { opacity: '0' },
           to: { opacity: '1' },
@@ -97,14 +114,10 @@ export default {
         },
       },
       animation: {
-        'fade-in': 'fade-in 0.6s ease-out both',
-        'slide-up': 'slide-up 0.6s ease-out both',
-        float: 'float 6s ease-in-out infinite',
-        marquee: 'marquee 32s linear infinite',
         'overlay-in': 'overlay-in 400ms cubic-bezier(0.32, 0.72, 0, 1) both',
-        'overlay-out': 'overlay-out 300ms cubic-bezier(0.32, 0.72, 0, 1) both',
+        'overlay-out': 'overlay-out 250ms cubic-bezier(0.32, 0.72, 0, 1) both',
         'sheet-in': 'sheet-in 450ms cubic-bezier(0.32, 0.72, 0, 1) both',
-        'sheet-out': 'sheet-out 320ms cubic-bezier(0.32, 0.72, 0, 1) both',
+        'sheet-out': 'sheet-out 280ms cubic-bezier(0.32, 0.72, 0, 1) both',
       },
     },
   },

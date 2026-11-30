@@ -47,7 +47,7 @@ const SheetContent = React.forwardRef<
 
       <DialogPrimitive.Close
         aria-label={closeLabel}
-        className="absolute right-4 top-4 rounded-full p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        className="absolute right-4 top-4 rounded-full p-2 text-muted-foreground transition-[transform,color,background-color] duration-160 ease-out hover:bg-muted hover:text-foreground active:scale-[0.94]"
       >
         <X className="size-5" />
       </DialogPrimitive.Close>
