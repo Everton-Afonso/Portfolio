@@ -2,18 +2,12 @@ import type { Config } from 'tailwindcss'
 
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
+  future: {
+    // Hover styles only apply on devices that can actually hover, so taps on
+    // touch screens never leave elements stuck in a hover state.
+    hoverOnlyWhenSupported: true,
+  },
   theme: {
-    container: {
-      center: true,
-      padding: {
-        DEFAULT: '1.25rem',
-        sm: '2rem',
-        lg: '2rem',
-      },
-      screens: {
-        '2xl': '80rem',
-      },
-    },
     extend: {
       colors: {
         border: 'hsl(var(--border))',
@@ -44,13 +38,22 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
-        display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Geist', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['Geist', 'system-ui', 'sans-serif'],
+        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       fontSize: {
-        'display-xl': ['4rem', { lineHeight: '1.05', letterSpacing: '-0.03em' }],
-        'display-lg': ['3rem', { lineHeight: '1.1', letterSpacing: '-0.025em' }],
-        'display-md': ['2.25rem', { lineHeight: '1.15', letterSpacing: '-0.02em' }],
+        // Fluid display scale — one source of truth for the big type.
+        hero: ['clamp(2.75rem, 7vw, 7.25rem)', { lineHeight: '0.92', letterSpacing: '-0.045em' }],
+        title: ['clamp(2.25rem, 5vw, 4.5rem)', { lineHeight: '0.98', letterSpacing: '-0.04em' }],
+        lead: ['clamp(1.25rem, 2vw, 1.75rem)', { lineHeight: '1.35', letterSpacing: '-0.015em' }],
+        label: ['0.6875rem', { lineHeight: '1rem', letterSpacing: '0.14em' }],
+      },
+      transitionTimingFunction: {
+        'out-strong': 'var(--ease-out)',
+        'in-out-strong': 'var(--ease-in-out)',
+        drawer: 'var(--ease-drawer)',
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -58,22 +61,14 @@ export default {
         sm: 'calc(var(--radius) - 0.5rem)',
       },
       boxShadow: {
-        card: '0 1px 2px rgb(16 16 20 / 0.04), 0 12px 32px -16px rgb(16 16 20 / 0.12)',
-        'card-hover': '0 2px 4px rgb(16 16 20 / 0.05), 0 24px 48px -20px rgb(16 16 20 / 0.18)',
-        soft: '0 1px 2px rgb(16 16 20 / 0.05)',
+        card: '0 1px 2px rgb(22 20 15 / 0.04), 0 12px 32px -16px rgb(22 20 15 / 0.14)',
+        'card-hover': '0 2px 4px rgb(22 20 15 / 0.05), 0 24px 48px -20px rgb(22 20 15 / 0.2)',
+        soft: '0 1px 2px rgb(22 20 15 / 0.05)',
       },
       keyframes: {
         'fade-in': {
           from: { opacity: '0' },
           to: { opacity: '1' },
-        },
-        'slide-up': {
-          from: { opacity: '0', transform: 'translateY(16px)' },
-          to: { opacity: '1', transform: 'translateY(0)' },
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-8px)' },
         },
         marquee: {
           from: { transform: 'translateX(0)' },
@@ -97,14 +92,12 @@ export default {
         },
       },
       animation: {
-        'fade-in': 'fade-in 0.6s ease-out both',
-        'slide-up': 'slide-up 0.6s ease-out both',
-        float: 'float 6s ease-in-out infinite',
-        marquee: 'marquee 32s linear infinite',
-        'overlay-in': 'overlay-in 400ms cubic-bezier(0.32, 0.72, 0, 1) both',
-        'overlay-out': 'overlay-out 300ms cubic-bezier(0.32, 0.72, 0, 1) both',
-        'sheet-in': 'sheet-in 450ms cubic-bezier(0.32, 0.72, 0, 1) both',
-        'sheet-out': 'sheet-out 320ms cubic-bezier(0.32, 0.72, 0, 1) both',
+        'fade-in': 'fade-in 0.8s var(--ease-out) both',
+        marquee: 'marquee 48s linear infinite',
+        'overlay-in': 'overlay-in 400ms var(--ease-drawer) both',
+        'overlay-out': 'overlay-out 300ms var(--ease-drawer) both',
+        'sheet-in': 'sheet-in 500ms var(--ease-drawer) both',
+        'sheet-out': 'sheet-out 320ms var(--ease-drawer) both',
       },
     },
   },

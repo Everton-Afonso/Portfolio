@@ -1,4 +1,4 @@
-import type { ProfileEducation, ProfileFact, ProfileLanguage } from '@/types/profile'
+import type { ProfileEducation, ProfileFact, ProfileLanguage, ProfileStat } from '@/types/profile'
 
 /**
  * Quick facts shown in the "About" section (from the resume header and
@@ -45,7 +45,8 @@ export const profileLanguages: readonly ProfileLanguage[] = [
     id: 'en-US',
     name: { 'pt-BR': 'Inglês', 'en-US': 'English' },
     level: {
-      'pt-BR': 'Intermediário. Leitura técnica e escrita no dia a dia; conversação em desenvolvimento',
+      'pt-BR':
+        'Intermediário. Leitura técnica e escrita no dia a dia; conversação em desenvolvimento',
       'en-US':
         'Intermediate. Comfortable with technical reading and written communication; spoken English actively improving',
     },
@@ -64,5 +65,40 @@ export const education: readonly ProfileEducation[] = [
       'en-US': 'Federal Institute of Southern Minas Gerais (IFSULDEMINAS), Campus Machado',
     },
     period: '2017 – 2021',
+  },
+]
+
+/**
+ * Headline numbers shown in the hero (all taken from the resume).
+ */
+export const profileStats: readonly ProfileStat[] = [
+  {
+    id: 'years',
+    value: 5,
+    suffix: '+',
+    label: { 'pt-BR': 'anos de experiência', 'en-US': 'years of experience' },
+  },
+  {
+    id: 'storefronts',
+    value: 25,
+    suffix: '+',
+    label: { 'pt-BR': 'lojas de e-commerce', 'en-US': 'e-commerce storefronts' },
+  },
+  {
+    id: 'performance',
+    value: 20,
+    suffix: '%',
+    label: {
+      'pt-BR': 'mais rápido no carregamento (LCP e CLS)',
+      'en-US': 'faster page loads (LCP, CLS)',
+    },
+  },
+  {
+    id: 'accounts',
+    value: 5,
+    label: {
+      'pt-BR': 'contas VTEX da Samsung Argentina',
+      'en-US': 'Samsung Argentina VTEX accounts',
+    },
   },
 ]

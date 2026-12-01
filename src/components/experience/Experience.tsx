@@ -1,8 +1,7 @@
-import { Briefcase, Building2, CalendarDays, MapPin } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { RevealItem } from '@/components/layout/Reveal'
-import { Section } from '@/components/layout/Section'
+import { Section, SectionBody } from '@/components/layout/Section'
 import { SectionHeading } from '@/components/layout/SectionHeading'
 import { experiences } from '@/data/experience'
 import { useLocalizedText } from '@/hooks/useLocalization'
@@ -13,100 +12,102 @@ export function Experience() {
   const localized = useLocalizedText()
 
   return (
-    <Section id="experience" className="mx-auto w-full max-w-[1400px] px-4">
+    <Section id="experience">
       <SectionHeading
         eyebrow={t('experience.eyebrow')}
         title={t('experience.title')}
         description={t('experience.description')}
       />
 
-      <ol className="relative flex max-w-3xl flex-col gap-10 md:gap-12">
-        <span aria-hidden className="absolute bottom-2 left-[7px] top-2 w-px bg-border" />
+      <SectionBody>
+        <ol className="relative">
+          {/* Timeline: static track + a fill that follows the scroll (CSS scroll timeline). */}
+          <span aria-hidden className="absolute bottom-0 left-0 top-2 w-px bg-border" />
+          <span
+            aria-hidden
+            className="timeline-fill absolute bottom-0 left-0 top-2 w-px bg-primary"
+          />
 
-        {experiences.map((experience, index) => {
-          const role = localized(experience.role)
-          const period = localized(experience.period)
+          {experiences.map((experience, index) => {
+            const current = index === 0
 
-          return (
-            <RevealItem key={experience.id} delay={index * 100} className="relative pl-8 md:pl-10">
-              <span
-                aria-hidden
-                className={cn(
-                  'absolute left-0 top-1.5 size-3.5 rounded-full border-2 border-primary bg-card',
-                  index === 0 && 'bg-primary',
-                )}
-              />
-
-              <div className="flex flex-col gap-1">
-                <h3 className="font-display text-xl font-extrabold text-foreground md:text-2xl">
-                  {experience.company}
-                </h3>
-
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-                  <span className="inline-flex items-center gap-1.5 font-medium text-foreground/80">
-                    <Briefcase className="size-3.5 text-accent-text" aria-hidden />
-                    {role}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-                    <CalendarDays className="size-3.5" aria-hidden />
-                    {period}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-muted-foreground">
-                    <MapPin className="size-3.5" aria-hidden />
-                    {localized(experience.location)}
-                  </span>
-                </div>
-
-                {experience.client ? (
-                  <p className="mt-2 inline-flex w-fit items-center gap-1.5 rounded-full border border-primary/25 bg-primary-soft px-3 py-1 text-xs font-semibold text-accent-text">
-                    <Building2 className="size-3.5" aria-hidden />
-                    {localized(experience.client)}
-                  </p>
-                ) : null}
-
-                {experience.summary ? (
-                  <p className="mt-3 text-sm italic leading-relaxed text-muted-foreground">
-                    {localized(experience.summary)}
-                  </p>
-                ) : null}
-              </div>
-
-              <ul className="mt-4 flex flex-col gap-2">
-                {experience.description.map((line) => {
-                  const text = localized(line)
-
-                  return (
-                    <li
-                      key={text}
-                      className="flex gap-3 text-sm leading-relaxed text-muted-foreground text-justify md:text-base"
-                    >
-                      <span
-                        aria-hidden
-                        className="mt-2 size-1 shrink-0 rounded-full bg-primary/70"
-                      />
-                      {text}
-                    </li>
-                  )
-                })}
-              </ul>
-
-              <ul
-                className="mt-4 flex flex-wrap gap-1.5"
-                aria-label={t('experience.technologiesLabel')}
+            return (
+              <RevealItem
+                key={experience.id}
+                className="relative pb-20 pl-8 last:pb-0 md:pb-28 md:pl-12"
               >
-                {experience.technologies.map((technology) => (
-                  <li
-                    key={technology}
-                    className="rounded-md border border-border bg-card px-2 py-1 font-mono text-[11px] text-foreground/80"
-                  >
-                    {technology}
-                  </li>
-                ))}
-              </ul>
-            </RevealItem>
-          )
-        })}
-      </ol>
+                <span
+                  aria-hidden
+                  className={cn(
+                    'absolute -left-[4.5px] top-2 size-2.5 rounded-full border border-primary',
+                    current ? 'bg-primary ring-4 ring-primary/15' : 'bg-background',
+                  )}
+                />
+
+                <div className="grid gap-5 md:grid-cols-[11rem_1fr] md:gap-10">
+                  <div className="label-mono flex flex-col gap-1.5 text-muted-foreground md:pt-1">
+                    <span className="text-foreground">{localized(experience.period)}</span>
+                    
+                    <span>{localized(experience.location)}</span>
+                  </div>
+
+                  <div className="min-w-0">
+                    <h3 className="font-display text-4xl font-medium leading-none tracking-[-0.04em] text-foreground md:text-5xl">
+                      {experience.company}
+                    </h3>
+
+                    <p className="mt-3 text-lg text-foreground/80">{localized(experience.role)}</p>
+
+                    {experience.client ? (
+                      <p className="mt-5 flex items-center gap-2.5 text-sm font-medium text-accent-text">
+                        <span aria-hidden className="size-1.5 shrink-0 rotate-45 bg-primary" />
+                        {localized(experience.client)}
+                      </p>
+                    ) : null}
+
+                    {experience.summary ? (
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                        {localized(experience.summary)}
+                      </p>
+                    ) : null}
+
+                    <ul className="mt-8 flex flex-col border-t border-border">
+                      {experience.description.map((line) => {
+                        const text = localized(line)
+
+                        return (
+                          <li
+                            key={text}
+                            className="grid grid-cols-[2rem_1fr] gap-2 border-b border-border py-4 text-[0.9375rem] leading-relaxed text-muted-foreground items-center"
+                          >
+                            <span aria-hidden className="mt-[0.7em] h-0.5 w-3 bg-primary"/>
+                            
+                            <span className="max-w-[64ch] text-pretty">{text}</span>
+                          </li>
+                        )
+                      })}
+                    </ul>
+
+                    <ul
+                      className="mt-6 flex flex-wrap gap-1.5"
+                      aria-label={t('experience.technologiesLabel')}
+                    >
+                      {experience.technologies.map((technology) => (
+                        <li
+                          key={technology}
+                          className="rounded-full border border-border px-3 py-1 font-mono text-[0.6875rem] text-foreground/75"
+                        >
+                          {technology}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </RevealItem>
+            )
+          })}
+        </ol>
+      </SectionBody>
     </Section>
   )
 }

@@ -19,3 +19,11 @@ export interface ProfileEducation {
   institution: LocalizedText
   period: string
 }
+
+export interface ProfileStat {
+  id: string
+  value: number
+  /** Rendered right after the number, e.g. "+" or "%". */
+  suffix?: string
+  label: LocalizedText
+}

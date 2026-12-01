@@ -1,11 +1,12 @@
-import { Download, FileText, GraduationCap, Languages } from 'lucide-react'
+import { ArrowDown, Download } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
-import { Reveal } from '@/components/layout/Reveal'
+import { Reveal, RevealItem } from '@/components/layout/Reveal'
 import { Section } from '@/components/layout/Section'
 import { SectionHeading } from '@/components/layout/SectionHeading'
+import { TiltCard } from '@/components/motion/TiltCard'
+import { ResumePreview } from '@/components/resume/ResumePreview'
 import { Button } from '@/components/ui/button'
-import { Separator } from '@/components/ui/separator'
 import { education, profileLanguages } from '@/data/profile'
 import { useLocale, useLocalizedText } from '@/hooks/useLocalization'
 import { RESUME_FILES } from '@/lib/constants'
@@ -14,102 +15,114 @@ export function Resume() {
   const { t } = useTranslation()
   const [locale] = useLocale()
   const localized = useLocalizedText()
+  const file = RESUME_FILES[locale]
 
   return (
-    <Section id="resume" surface>
-      <div className="mx-auto w-full max-w-[1400px] px-4">
-        <SectionHeading
-          eyebrow={t('resume.eyebrow')}
-          title={t('resume.title')}
-          description={t('resume.description')}
-        />
+    <Section id="resume">
+      <SectionHeading
+        eyebrow={t('resume.eyebrow')}
+        title={t('resume.title')}
+        description={t('resume.description')}
+      />
 
-        <div className="grid gap-6 lg:grid-cols-[0.75fr_1.25fr] lg:gap-8">
-          <Reveal>
-            <div className="flex h-full flex-col gap-5 rounded-2xl border border-border bg-card p-6 shadow-card">
-              <span className="flex size-12 items-center justify-center rounded-xl bg-primary-soft text-accent-text">
-                <FileText className="size-6" aria-hidden />
-              </span>
+      <div className="grid gap-16 lg:grid-cols-12 lg:gap-8">
+        {/* Same hairline rhythm as the experience timeline. */}
+        <ul className="border-b border-border lg:col-span-7 lg:self-start">
+          <RevealItem className="grid gap-4 border-t border-border py-8 md:grid-cols-[11rem_1fr] md:gap-10">
+            <h3 className="label-mono text-muted-foreground text-sm md:pt-2">
+              {t('resume.sections.education')}
+            </h3>
 
-              <div className="flex flex-col gap-2">
-                <h3 className="font-display text-xl font-extrabold text-foreground">
-                  {t('resume.download')}
-                </h3>
+            <ul className="flex flex-col gap-6">
+              {education.map((item) => (
+                <li key={item.id} className="flex flex-col gap-1.5">
+                  <p className="font-display text-2xl font-medium tracking-[-0.03em] text-foreground md:text-3xl">
+                    {localized(item.degree)}
+                  </p>
+                  <p className="text-[0.9375rem] text-muted-foreground">
+                    {localized(item.institution)}
+                  </p>
+                  <p className="label-mono mt-1 text-foreground/70 tabular-nums">{item.period}</p>
+                </li>
+              ))}
+            </ul>
+          </RevealItem>
 
-                <p className="text-sm leading-relaxed text-muted-foreground text-justify">
-                  {t('resume.downloadDescription')}
-                </p>
-              </div>
+          <RevealItem
+            delay={80}
+            className="grid gap-4 border-t border-border py-8 md:grid-cols-[11rem_1fr] md:gap-10"
+          >
+            <h3 className="label-mono text-muted-foreground text-sm md:pt-2">
+              {t('resume.sections.languages')}
+            </h3>
 
-              <div className="mt-auto flex flex-col gap-3">
-                <Button asChild size="lg" className="w-full">
-                  <a href={RESUME_FILES[locale]} download hrefLang={locale}>
-                    <Download aria-hidden />
+            <ul className="flex flex-col gap-6">
+              {profileLanguages.map((language) => (
+                <li key={language.id} className="flex flex-col gap-1.5">
+                  <p className="font-display text-2xl font-medium tracking-[-0.03em] text-foreground md:text-3xl">
+                    {localized(language.name)}
+                  </p>
 
-                    {t(`resume.files.${locale}`)}
-                  </a>
-                </Button>
-              </div>
-            </div>
-          </Reveal>
+                  <p className="max-w-[48ch] text-pretty text-[0.9375rem] leading-relaxed text-muted-foreground">
+                    {localized(language.level)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </RevealItem>
+        </ul>
 
-          <Reveal delay={100}>
-            <div className="grid h-full gap-8 rounded-2xl border border-border bg-card p-6 sm:grid-cols-2 md:p-8">
-              <section aria-labelledby="resume-education" className="flex flex-col gap-2">
-                <h3
-                  id="resume-education"
-                  className="inline-flex items-center gap-2 font-display text-base font-extrabold uppercase tracking-wider text-foreground"
-                >
-                  <GraduationCap className="size-4 text-accent-text" aria-hidden />
+        <Reveal delay={120} className="lg:col-span-5 lg:pl-6 xl:pl-12">
+          <div className="relative mx-auto max-w-sm lg:max-w-none">
+            {/* Mouse users can click the page itself; keyboard users get the button below. */}
+            <a href={file} download hrefLang={locale} tabIndex={-1} aria-hidden className="block">
+              <TiltCard className="rounded-[1.5rem]">
+                <ResumePreview locale={locale} />
+              </TiltCard>
+            </a>
 
-                  {t('resume.sections.education')}
-                </h3>
+            <DownloadSeal label={`${t('resume.download')} · PDF · `} />
+          </div>
 
-                <Separator />
+          <div className="mx-auto mt-10 flex max-w-sm flex-col items-start gap-4 lg:max-w-none">
+            <p className="text-pretty text-sm leading-relaxed text-muted-foreground md:text-[0.9375rem]">
+              {t('resume.downloadDescription')}
+            </p>
 
-                <ul className="flex flex-col gap-3 pt-2">
-                  {education.map((item) => (
-                    <li key={item.id} className="flex flex-col gap-0.5">
-                      <p className="font-display text-sm font-bold text-foreground">
-                        {localized(item.degree)}
-                      </p>
+            <Button asChild size="lg">
+              <a href={file} download hrefLang={locale}>
+                <Download aria-hidden className="group-hover/btn:translate-y-0.5" />
 
-                      <p className="text-sm text-muted-foreground">{localized(item.institution)}</p>
-
-                      <p className="font-mono text-xs text-muted-foreground">{item.period}</p>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              <section aria-labelledby="resume-languages" className="flex flex-col gap-2">
-                <h3
-                  id="resume-languages"
-                  className="inline-flex items-center gap-2 font-display text-base font-extrabold uppercase tracking-wider text-foreground"
-                >
-                  <Languages className="size-4 text-accent-text" aria-hidden />
-
-                  {t('resume.sections.languages')}
-                </h3>
-
-                <Separator />
-                
-                <ul className="flex flex-col gap-3 pt-2">
-                  {profileLanguages.map((language) => (
-                    <li key={language.id} className="flex flex-col gap-0.5">
-                      <p className="font-display text-sm font-bold text-foreground">
-                        {localized(language.name)}
-                      </p>
-                      
-                      <p className="text-sm text-muted-foreground">{localized(language.level)}</p>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            </div>
-          </Reveal>
-        </div>
+                {t(`resume.files.${locale}`)}
+              </a>
+            </Button>
+          </div>
+        </Reveal>
       </div>
     </Section>
+  )
+}
+
+/** Slowly spinning circular label stuck to the corner of the preview. */
+function DownloadSeal({ label }: { label: string }) {
+  const text = label.repeat(2)
+
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute -right-4 -top-6 flex size-28 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-card md:-right-8 md:size-32"
+    >
+      <svg viewBox="0 0 100 100" className="spin-slow absolute inset-0 size-full">
+        <defs>
+          <path id="seal-path" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0" />
+        </defs>
+        <text className="fill-current font-mono text-[8.6px] uppercase tracking-[0.18em]">
+          <textPath href="#seal-path" textLength="232">
+            {text}
+          </textPath>
+        </text>
+      </svg>
+      <ArrowDown className="size-6" />
+    </div>
   )
 }

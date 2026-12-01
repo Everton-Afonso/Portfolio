@@ -14,6 +14,7 @@ Modern, responsive, accessible and bilingual (PT-BR / EN-US).
 | Tailwind CSS 3                    | Design system and styling                         |
 | shadcn/ui (copy/paste components) | Reusable primitives (Button, Card, Badge, Sheet…) |
 | react-i18next / i18next           | Internationalization (pt-BR, en-US)               |
+| Motion                            | Springs, scroll-linked and layout animations      |
 | Lucide React                      | Icons                                             |
 | ESLint + Prettier                 | Lint and formatting                               |
 

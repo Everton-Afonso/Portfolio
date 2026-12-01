@@ -71,7 +71,15 @@ export const experiences: Experience[] = [
           'Diagnosed and resolved production incidents with Product, UX/UI, QA and Backend teams.',
       },
     ],
-    technologies: ['React', 'Next.js', 'Node.js', 'TypeScript', 'GraphQL', 'VTEX IO', 'Core Web Vitals'],
+    technologies: [
+      'React',
+      'Next.js',
+      'Node.js',
+      'TypeScript',
+      'GraphQL',
+      'VTEX IO',
+      'Core Web Vitals',
+    ],
   },
   {
     id: 'corebiz',
@@ -100,7 +108,8 @@ export const experiences: Experience[] = [
           'Delivered features, bug fixes and performance improvements for over 10 large-scale online stores on VTEX IO.',
       },
       {
-        'pt-BR': 'Criei componentes React reutilizáveis compartilhados entre as lojas dos clientes.',
+        'pt-BR':
+          'Criei componentes React reutilizáveis compartilhados entre as lojas dos clientes.',
         'en-US': 'Built reusable React components shared across client storefronts.',
       },
       {

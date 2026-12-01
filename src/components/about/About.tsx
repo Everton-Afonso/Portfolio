@@ -1,80 +1,80 @@
-import { Briefcase, Building2, Clock, MapPin, type LucideIcon } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Reveal } from '@/components/layout/Reveal'
-import { Section } from '@/components/layout/Section'
+import { Section, SectionBody } from '@/components/layout/Section'
 import { SectionHeading } from '@/components/layout/SectionHeading'
+import { ScrollRevealText } from '@/components/motion/ScrollRevealText'
 import { profileFacts } from '@/data/profile'
 import { useLocalizedText } from '@/hooks/useLocalization'
-import type { ProfileFactId } from '@/types/profile'
-
-const FACT_ICONS: Record<ProfileFactId, LucideIcon> = {
-  experience: Briefcase,
-  current: Building2,
-  location: MapPin,
-  availability: Clock,
-}
-
-const PARAGRAPHS = ['paragraph1', 'paragraph2'] as const
+import { SPRING_UI } from '@/lib/motion'
 
 export function About() {
   const { t } = useTranslation()
-  const localized = useLocalizedText()
 
   return (
-    <Section id="about" surface>
-      <div className="mx-auto grid w-full max-w-[1400px] gap-10 px-4 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-        <div>
-          <SectionHeading eyebrow={t('about.eyebrow')} title={t('about.title')} className="mb-8" />
+    <Section id="about">
+      <SectionHeading eyebrow={t('about.eyebrow')} title={t('about.title')} />
 
-          <Reveal delay={80} className="flex flex-col gap-4">
-            {PARAGRAPHS.map((key) => (
-              <p key={key} className="text-base leading-relaxed text-muted-foreground text-justify md:text-lg">
-                {t(`about.${key}`)}
-              </p>
-            ))}
+      <SectionBody>
+        <ScrollRevealText
+          text={t('about.paragraph1')}
+          className="text-pretty font-display text-[clamp(1.25rem,2.5vw,2rem)] font-medium leading-[1.22] tracking-[-0.03em] text-foreground text-justify"
+        />
+
+        <div className="mt-16 grid gap-14 md:mt-28 md:grid-cols-2 md:gap-10">
+          <Reveal>
+            <p className="max-w-[50ch] text-pretty text-base leading-relaxed text-muted-foreground text-justify md:text-lg">
+              {t('about.paragraph2')}
+            </p>
+          </Reveal>
+
+          <Reveal delay={120}>
+            <p className="label-mono text-muted-foreground">{t('about.factsTitle')}</p>
+            
+            <FactsList />
           </Reveal>
         </div>
-
-        <Reveal delay={200}>
-          <div className="relative rounded-2xl border border-border bg-card p-6 shadow-card md:p-8">
-            <div
-              aria-hidden
-              className="absolute -right-3 -top-3 size-8 rotate-[26deg] border-2 border-primary/70 max-lg:-right-1"
-            />
-
-            <p className="font-display text-lg font-extrabold text-foreground">
-              {t('about.factsTitle')}
-            </p>
-
-            <dl className="mt-6 flex flex-col gap-5">
-              {profileFacts.map(({ id, value }) => {
-                const Icon = FACT_ICONS[id]
-
-                return (
-                  <div key={id} className="flex items-start gap-3">
-                    <span
-                      aria-hidden
-                      className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-accent-text"
-                    >
-                      <Icon className="size-4" />
-                    </span>
-
-                    <div className="flex flex-col gap-0.5">
-                      <dt className="text-xs font-semibold uppercase tracking-wider text-accent-text">
-                        {t(`about.facts.${id}`)}
-                      </dt>
-                      <dd className="text-sm leading-relaxed text-foreground/80">
-                        {localized(value)}
-                      </dd>
-                    </div>
-                  </div>
-                )
-              })}
-            </dl>
-          </div>
-        </Reveal>
-      </div>
+      </SectionBody>
     </Section>
+  )
+}
+
+/**
+ * Facts as hairline rows. A single highlight glides between rows on hover
+ * (shared layout animation) instead of each row flashing its own background.
+ */
+function FactsList() {
+  const { t } = useTranslation()
+  const localized = useLocalizedText()
+  const [hovered, setHovered] = useState<string | null>(null)
+
+  return (
+    <dl className="mt-5 border-b border-border" onPointerLeave={() => setHovered(null)}>
+      {profileFacts.map(({ id, value }) => (
+        <div
+          key={id}
+          onPointerEnter={(event) => event.pointerType === 'mouse' && setHovered(id)}
+          className="relative isolate -mx-3 grid grid-cols-[7.5rem_1fr] items-baseline gap-4 border-t border-border px-3 py-4"
+        >
+          <AnimatePresence>
+            {hovered === id ? (
+              <motion.span
+                layoutId="fact-highlight"
+                aria-hidden
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={SPRING_UI}
+                className="absolute inset-0 -z-10 rounded-xl bg-surface"
+              />
+            ) : null}
+          </AnimatePresence>
+          <dt className="label-mono text-muted-foreground">{t(`about.facts.${id}`)}</dt>
+          <dd className="text-[0.9375rem] leading-relaxed text-foreground">{localized(value)}</dd>
+        </div>
+      ))}
+    </dl>
   )
 }

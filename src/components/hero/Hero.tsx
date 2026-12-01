@@ -1,98 +1,158 @@
-import { ArrowRight, Download } from 'lucide-react'
+import { ArrowDown, Download } from 'lucide-react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { Reveal } from '@/components/layout/Reveal'
-import { SocialLinks } from '@/components/layout/SocialLinks'
-import { HeroVisual } from '@/components/hero/HeroVisual'
-import { Section } from '@/components/layout/Section'
+import { HeroBackdrop } from '@/components/hero/HeroBackdrop'
+import { HeroStats } from '@/components/hero/HeroStats'
+import { RotatingWord } from '@/components/motion/RotatingWord'
 import { Button } from '@/components/ui/button'
 import { useLocale } from '@/hooks/useLocalization'
+import { useLocalTime } from '@/hooks/useLocalTime'
 import { RESUME_FILES } from '@/lib/constants'
+import { EASE_OUT } from '@/lib/motion'
 
+/** Mask around each word: room for descenders and italic overhang. */
+const WORD_MASK =
+  'inline-block overflow-hidden align-top px-[0.06em] -mx-[0.06em] pb-[0.12em] -mb-[0.12em]'
+
+/** Non-uniform stagger: gaps shrink as the line goes on. */
+const wordDelay = (index: number) => 0.15 + 0.5 * (1 - Math.pow(0.86, index))
+
+/**
+ * Choreography (lead → support → decoration):
+ * headline words rise first (lead), description and CTAs follow (support),
+ * stats roll in last; the backdrop simply fades (decoration).
+ */
 export function Hero() {
   const { t } = useTranslation()
   const [locale] = useLocale()
+  const time = useLocalTime(locale)
+  const reduce = useReducedMotion()
+  const ref = useRef<HTMLElement>(null)
+
+  // Headline drifts up and dims as the hero scrolls away (scrubbed, transform + opacity).
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
+  const titleY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -120])
+  const titleOpacity = useTransform(scrollYProgress, [0, 0.7], [1, reduce ? 1 : 0.2])
+
+  const words = t('hero.titleLine1').split(/\s+/).filter(Boolean)
+  const rotating = t('hero.rotatingWords', { returnObjects: true }) as string[]
+
+  const support = (delay: number) => ({
+    initial: { opacity: 0, y: 12 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.6, ease: EASE_OUT, delay },
+  })
 
   return (
-    <Section
-      id="home"
-      className="relative overflow-hidden pt-10 md:pt-16 mx-auto w-full max-w-[1400px] px-4"
-    >
-      <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
-        <div className="max-w-2xl">
-          <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary-soft px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-accent-text">
-              <span className="relative flex size-2" aria-hidden>
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60" />
-                <span className="relative inline-flex size-2 rounded-full bg-primary" />
-              </span>
-              {t('hero.badge')}
+    <section ref={ref} id="home" className="relative isolate overflow-hidden">
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.2, ease: EASE_OUT }}
+      >
+        <HeroBackdrop targetRef={ref} />
+      </motion.div>
+
+      <div className="shell pb-20 pt-8 md:pb-28 md:pt-12">
+        <motion.div
+          {...support(0.05)}
+          className="label-mono flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-muted-foreground"
+        >
+          <span className="inline-flex items-center gap-2.5 rounded-full border border-border bg-background/70 px-3 py-1.5 text-foreground backdrop-blur-sm">
+            <span className="relative flex size-2" aria-hidden>
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60 [animation-duration:2.4s]" />
+              <span className="relative inline-flex size-2 rounded-full bg-primary" />
             </span>
-          </Reveal>
+            {t('hero.badge')}
+          </span>
 
-          <Reveal delay={80}>
-            <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-foreground text-balance sm:text-5xl lg:text-6xl">
-              {t('hero.titleLine1')}{' '}
-              <span className="relative inline-block whitespace-nowrap text-accent-text">
-                {t('hero.titleHighlight')}
-                <svg
-                  aria-hidden
-                  viewBox="0 0 240 12"
-                  fill="none"
-                  className="absolute -bottom-2 left-0 h-3 w-full"
-                >
-                  <path
-                    d="M3 9C60 3 180 3 237 8"
-                    stroke="hsl(var(--primary))"
-                    strokeWidth="4"
-                    strokeLinecap="round"
-                  />
-                </svg>
+          <span className="inline-flex items-center gap-2">
+            {t('hero.location')}
+            <span aria-hidden className="h-px w-4 bg-border" />
+            <span className="sr-only">{t('hero.localTime')}:</span>
+            <time className="tabular-nums text-foreground">{time}</time>
+            <span>GMT−3</span>
+          </span>
+        </motion.div>
+
+        {/* Re-keyed per locale so the headline replays when the language changes. */}
+        <motion.h1
+          key={locale}
+          style={{ y: titleY, opacity: titleOpacity }}
+          className="mt-16 font-display text-hero font-medium text-foreground md:mt-24"
+        >
+          <span className="block">
+            {words.map((word, index) => (
+              <span key={`${word}-${index}`}>
+                <span className={WORD_MASK}>
+                  <motion.span
+                    className="inline-block"
+                    initial={{ y: '110%' }}
+                    animate={{ y: '0%' }}
+                    transition={{ duration: 1, ease: EASE_OUT, delay: wordDelay(index) }}
+                  >
+                    {word}
+                  </motion.span>
+                </span>{' '}
               </span>
-            </h1>
-          </Reveal>
+            ))}
+          </span>
 
-          <Reveal delay={160}>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground text-justify md:text-lg">
-              {t('hero.description')}
-            </p>
-          </Reveal>
+          <span className="block font-serif font-normal italic tracking-[-0.02em] text-accent-text">
+            <span className={WORD_MASK}>
+              <motion.span
+                className="inline-block"
+                initial={{ y: '110%' }}
+                animate={{ y: '0%' }}
+                transition={{ duration: 1, ease: EASE_OUT, delay: wordDelay(words.length) }}
+              >
+                <RotatingWord words={rotating} />
+              </motion.span>
+            </span>
+          </span>
+        </motion.h1>
 
-          <Reveal delay={240}>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Button asChild size="lg">
-                <a href="#experience">
-                  {t('hero.primaryCta')}
-                  <ArrowRight aria-hidden />
-                </a>
-              </Button>
+        <div className="mt-12 grid items-end gap-8 md:mt-16 lg:grid-cols-12 lg:gap-8">
+          <motion.p
+            {...support(0.75)}
+            className="max-w-[50ch] text-pretty text-base leading-relaxed text-muted-foreground text-justify md:text-lg lg:col-span-6 xl:col-span-5"
+          >
+            {t('hero.description')}
+          </motion.p>
 
-              <Button asChild variant="outline" size="lg">
-                <a href={RESUME_FILES[locale]} download>
-                  <Download aria-hidden />
-                  {t('hero.secondaryCta')}
-                </a>
-              </Button>
-            </div>
-          </Reveal>
+          <motion.div
+            {...support(0.85)}
+            className="flex flex-wrap items-center gap-3 lg:col-span-6 lg:justify-end xl:col-span-7"
+          >
+            <Button asChild size="lg">
+              <a href="#experience">
+                {t('hero.primaryCta')}
 
-          <Reveal delay={320}>
-            <div className="mt-8 flex items-center gap-4">
-              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                {t('hero.connect')}
-              </span>
+                <ArrowDown aria-hidden className="group-hover/btn:translate-y-0.5" />
+              </a>
+            </Button>
 
-              <span aria-hidden className="h-px w-10 bg-border" />
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="bg-background/60 backdrop-blur-sm"
+            >
+              <a href={RESUME_FILES[locale]} download>
+                <Download aria-hidden className="group-hover/btn:translate-y-0.5" />
 
-              <SocialLinks />
-            </div>
-          </Reveal>
+                {t('hero.secondaryCta')}
+              </a>
+            </Button>
+          </motion.div>
         </div>
 
-        <Reveal delay={200} className="lg:pl-4">
-          <HeroVisual />
-        </Reveal>
+        <div className="mt-16 md:mt-24">
+          <HeroStats delay={1} />
+        </div>
       </div>
-    </Section>
+    </section>
   )
 }
