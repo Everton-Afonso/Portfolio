@@ -51,20 +51,12 @@ export function MobileMenu({ activeId }: MobileMenuProps) {
                       href={`#${id}`}
                       aria-current={active ? 'true' : undefined}
                       className={cn(
-                        'group flex items-baseline gap-4 py-3.5 font-display text-3xl font-medium tracking-[-0.04em] transition-colors duration-200',
+                        'group flex items-baseline gap-4 py-3.5 font-display text-base font-medium tracking-[-0.04em] transition-colors duration-200',
                         active ? 'text-foreground' : 'text-foreground/55 hover:text-foreground',
                       )}
                     >
-                      <span
-                        aria-hidden
-                        className={cn(
-                          'font-mono text-[0.6875rem] font-normal tracking-normal tabular-nums',
-                          active ? 'text-accent-text' : 'text-muted-foreground',
-                        )}
-                      >
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
                       {t(labelKey)}
+
                       {active ? (
                         <span
                           aria-hidden

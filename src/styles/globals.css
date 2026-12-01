@@ -185,12 +185,6 @@
     mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
   }
 
-  @media (hover: hover) {
-    .marquee-mask:hover .marquee-track {
-      animation-play-state: paused;
-    }
-  }
-
   /* ---------- Mobile menu stagger ---------- */
   [data-state='open'] .menu-item {
     animation: menu-item-in 0.6s var(--ease-out) both;
@@ -201,6 +195,45 @@
   .scroll-progress,
   .timeline-fill {
     display: none;
+  }
+
+  /* ---------- Ink theme: swaps the tokens, every child adapts ---------- */
+  .theme-ink {
+    --background: 30 10% 7%;
+    --foreground: 40 23% 96%;
+    --surface: 30 8% 10%;
+    --card: 30 7% 11%;
+    --card-foreground: 40 23% 96%;
+    --muted: 30 6% 15%;
+    --muted-foreground: 35 8% 62%;
+    --border: 30 6% 19%;
+    --input: 30 6% 22%;
+    --accent-text: 22 100% 62%;
+    --primary-soft: 22 60% 16%;
+    @apply bg-background text-foreground;
+    color-scheme: dark;
+  }
+
+  /* ---------- Dot grid (hero backdrop) ---------- */
+  .dot-grid {
+    background-image: radial-gradient(hsl(var(--foreground) / 0.13) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%);
+  }
+
+  /* ---------- Odometer digit column ---------- */
+  .roll-col {
+    transition: transform 2s var(--ease-out);
+  }
+
+  /* ---------- Slow spin for the download seal ---------- */
+  .spin-slow {
+    animation: spin 18s linear infinite;
+  }
+
+  /* ---------- Idle float for decorative blobs on touch devices ---------- */
+  .idle-float {
+    animation: idle-float 14s ease-in-out infinite;
   }
 
   /* Viewport height with a fallback for browsers without dvh support. */
@@ -244,6 +277,16 @@
   }
   to {
     transform: scaleY(1);
+  }
+}
+
+@keyframes idle-float {
+  0%,
+  100% {
+    transform: translate3d(-10%, -6%, 0);
+  }
+  50% {
+    transform: translate3d(12%, 8%, 0);
   }
 }
 
@@ -306,7 +349,12 @@
     transition: none;
   }
 
-  .marquee-track,
+  .roll-col {
+    transition: none;
+  }
+
+  .spin-slow,
+  .idle-float,
   .animate-ping {
     animation: none !important;
   }

@@ -1,9 +1,12 @@
-import { ArrowDown } from 'lucide-react'
+import { ArrowDown, Download } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import { Reveal, RevealItem } from '@/components/layout/Reveal'
-import { Section, SectionBody } from '@/components/layout/Section'
+import { Section } from '@/components/layout/Section'
 import { SectionHeading } from '@/components/layout/SectionHeading'
+import { TiltCard } from '@/components/motion/TiltCard'
+import { ResumePreview } from '@/components/resume/ResumePreview'
+import { Button } from '@/components/ui/button'
 import { education, profileLanguages } from '@/data/profile'
 import { useLocale, useLocalizedText } from '@/hooks/useLocalization'
 import { RESUME_FILES } from '@/lib/constants'
@@ -12,20 +15,21 @@ export function Resume() {
   const { t } = useTranslation()
   const [locale] = useLocale()
   const localized = useLocalizedText()
+  const file = RESUME_FILES[locale]
 
   return (
     <Section id="resume">
       <SectionHeading
-        index="05"
         eyebrow={t('resume.eyebrow')}
         title={t('resume.title')}
         description={t('resume.description')}
       />
 
-      <SectionBody>
-        <ul className="border-b border-border">
+      <div className="grid gap-16 lg:grid-cols-12 lg:gap-8">
+        {/* Same hairline rhythm as the experience timeline. */}
+        <ul className="border-b border-border lg:col-span-7 lg:self-start">
           <RevealItem className="grid gap-4 border-t border-border py-8 md:grid-cols-[11rem_1fr] md:gap-10">
-            <h3 className="label-mono text-muted-foreground md:pt-2">
+            <h3 className="label-mono text-muted-foreground text-sm md:pt-2">
               {t('resume.sections.education')}
             </h3>
 
@@ -48,17 +52,18 @@ export function Resume() {
             delay={80}
             className="grid gap-4 border-t border-border py-8 md:grid-cols-[11rem_1fr] md:gap-10"
           >
-            <h3 className="label-mono text-muted-foreground md:pt-2">
+            <h3 className="label-mono text-muted-foreground text-sm md:pt-2">
               {t('resume.sections.languages')}
             </h3>
 
-            <ul className="grid gap-6 sm:grid-cols-2 sm:gap-8">
+            <ul className="flex flex-col gap-6">
               {profileLanguages.map((language) => (
                 <li key={language.id} className="flex flex-col gap-1.5">
                   <p className="font-display text-2xl font-medium tracking-[-0.03em] text-foreground md:text-3xl">
                     {localized(language.name)}
                   </p>
-                  <p className="max-w-[44ch] text-pretty text-[0.9375rem] leading-relaxed text-muted-foreground">
+
+                  <p className="max-w-[48ch] text-pretty text-[0.9375rem] leading-relaxed text-muted-foreground">
                     {localized(language.level)}
                   </p>
                 </li>
@@ -67,40 +72,57 @@ export function Resume() {
           </RevealItem>
         </ul>
 
-        <Reveal delay={120} className="mt-14 md:mt-20">
-          <a
-            href={RESUME_FILES[locale]}
-            download
-            hrefLang={locale}
-            className="group relative isolate flex items-center justify-between gap-6 overflow-hidden rounded-2xl border border-foreground/15 px-6 py-8 transition-[border-color,transform] duration-300 ease-out-strong active:scale-[0.99] focus-visible:ring-offset-4 md:px-10 md:py-12"
-          >
-            {/* Ink fill rises on hover/focus — transform only, no layout work. */}
-            <span
-              aria-hidden
-              className="absolute inset-0 -z-10 origin-bottom scale-y-0 bg-foreground transition-transform duration-500 ease-out-strong group-hover:scale-y-100 group-focus-visible:scale-y-100"
-            />
+        <Reveal delay={120} className="lg:col-span-5 lg:pl-6 xl:pl-12">
+          <div className="relative mx-auto max-w-sm lg:max-w-none">
+            {/* Mouse users can click the page itself; keyboard users get the button below. */}
+            <a href={file} download hrefLang={locale} tabIndex={-1} aria-hidden className="block">
+              <TiltCard className="rounded-[1.5rem]">
+                <ResumePreview locale={locale} />
+              </TiltCard>
+            </a>
 
-            <span className="flex min-w-0 flex-col gap-3">
-              <span className="label-mono text-muted-foreground transition-colors duration-300 group-hover:text-background/60 group-focus-visible:text-background/60">
-                {t('resume.download')} · PDF · {locale}
-              </span>
-              <span className="font-display text-3xl font-medium leading-none tracking-[-0.04em] text-foreground transition-colors duration-300 group-hover:text-background group-focus-visible:text-background md:text-5xl">
+            <DownloadSeal label={`${t('resume.download')} · PDF · `} />
+          </div>
+
+          <div className="mx-auto mt-10 flex max-w-sm flex-col items-start gap-4 lg:max-w-none">
+            <p className="text-pretty text-sm leading-relaxed text-muted-foreground md:text-[0.9375rem]">
+              {t('resume.downloadDescription')}
+            </p>
+
+            <Button asChild size="lg">
+              <a href={file} download hrefLang={locale}>
+                <Download aria-hidden className="group-hover/btn:translate-y-0.5" />
+
                 {t(`resume.files.${locale}`)}
-              </span>
-              <span className="max-w-[56ch] text-pretty text-sm leading-relaxed text-muted-foreground transition-colors duration-300 group-hover:text-background/70 group-focus-visible:text-background/70 md:text-[0.9375rem]">
-                {t('resume.downloadDescription')}
-              </span>
-            </span>
-
-            <span
-              aria-hidden
-              className="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform duration-500 ease-out-strong group-hover:scale-110 md:size-20"
-            >
-              <ArrowDown className="size-6 transition-transform duration-500 ease-out-strong group-hover:translate-y-1 md:size-7" />
-            </span>
-          </a>
+              </a>
+            </Button>
+          </div>
         </Reveal>
-      </SectionBody>
+      </div>
     </Section>
+  )
+}
+
+/** Slowly spinning circular label stuck to the corner of the preview. */
+function DownloadSeal({ label }: { label: string }) {
+  const text = label.repeat(2)
+
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute -right-4 -top-6 flex size-28 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-card md:-right-8 md:size-32"
+    >
+      <svg viewBox="0 0 100 100" className="spin-slow absolute inset-0 size-full">
+        <defs>
+          <path id="seal-path" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0" />
+        </defs>
+        <text className="fill-current font-mono text-[8.6px] uppercase tracking-[0.18em]">
+          <textPath href="#seal-path" textLength="232">
+            {text}
+          </textPath>
+        </text>
+      </svg>
+      <ArrowDown className="size-6" />
+    </div>
   )
 }

@@ -14,7 +14,6 @@ export function Experience() {
   return (
     <Section id="experience">
       <SectionHeading
-        index="02"
         eyebrow={t('experience.eyebrow')}
         title={t('experience.title')}
         description={t('experience.description')}
@@ -48,6 +47,7 @@ export function Experience() {
                 <div className="grid gap-5 md:grid-cols-[11rem_1fr] md:gap-10">
                   <div className="label-mono flex flex-col gap-1.5 text-muted-foreground md:pt-1">
                     <span className="text-foreground">{localized(experience.period)}</span>
+                    
                     <span>{localized(experience.location)}</span>
                   </div>
 
@@ -72,20 +72,16 @@ export function Experience() {
                     ) : null}
 
                     <ul className="mt-8 flex flex-col border-t border-border">
-                      {experience.description.map((line, lineIndex) => {
+                      {experience.description.map((line) => {
                         const text = localized(line)
 
                         return (
                           <li
                             key={text}
-                            className="grid grid-cols-[2rem_1fr] gap-2 border-b border-border py-4 text-[0.9375rem] leading-relaxed text-muted-foreground"
+                            className="grid grid-cols-[2rem_1fr] gap-2 border-b border-border py-4 text-[0.9375rem] leading-relaxed text-muted-foreground items-center"
                           >
-                            <span
-                              aria-hidden
-                              className="pt-[0.2rem] font-mono text-[0.6875rem] text-accent-text tabular-nums"
-                            >
-                              {String(lineIndex + 1).padStart(2, '0')}
-                            </span>
+                            <span aria-hidden className="mt-[0.7em] h-0.5 w-3 bg-primary"/>
+                            
                             <span className="max-w-[64ch] text-pretty">{text}</span>
                           </li>
                         )

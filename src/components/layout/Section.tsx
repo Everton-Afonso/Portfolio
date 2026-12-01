@@ -5,13 +5,26 @@ import { cn } from '@/lib/utils'
 interface SectionProps extends React.HTMLAttributes<HTMLElement> {
   id: string
   surface?: boolean
+  /** Dark "ink" variant — swaps the colour tokens for everything inside. */
+  ink?: boolean
   children: React.ReactNode
 }
 
 /** Page section — vertical rhythm plus the shared horizontal shell. */
-export function Section({ id, surface = false, className, children, ...props }: SectionProps) {
+export function Section({
+  id,
+  surface = false,
+  ink = false,
+  className,
+  children,
+  ...props
+}: SectionProps) {
   return (
-    <section id={id} className={cn('section', surface && 'section-surface', className)} {...props}>
+    <section
+      id={id}
+      className={cn('section', surface && 'section-surface', ink && 'theme-ink', className)}
+      {...props}
+    >
       <div className="shell">{children}</div>
     </section>
   )

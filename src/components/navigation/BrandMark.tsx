@@ -16,13 +16,15 @@ export function BrandMark({ className }: BrandMarkProps) {
       )}
     >
       {SITE.name.split(' ')[0]}
+
       <span
         aria-hidden
         className="mx-[0.05em] inline-block text-primary transition-transform duration-500 ease-out-strong group-hover:-translate-y-1"
       >
         .
       </span>
-      <span className="font-serif text-[1.1em] font-normal italic tracking-normal">Dev</span>
+
+      <span>Dev</span>
     </a>
   )
 }

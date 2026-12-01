@@ -4,8 +4,6 @@ import { SplitText } from '@/components/layout/SplitText'
 import { cn } from '@/lib/utils'
 
 interface SectionHeadingProps {
-  /** Two-digit section index, e.g. "01". */
-  index: string
   eyebrow: string
   title: string
   description?: string
@@ -13,7 +11,6 @@ interface SectionHeadingProps {
 }
 
 export function SectionHeading({
-  index,
   eyebrow,
   title,
   description,
@@ -25,8 +22,7 @@ export function SectionHeading({
 
       <div className="grid gap-6 pt-6 md:pt-8 lg:grid-cols-12 lg:gap-8">
         <Reveal className="label-mono flex items-baseline gap-3 text-muted-foreground lg:col-span-3 lg:pt-3">
-          <span className="text-accent-text">({index})</span>
-          <span>{eyebrow}</span>
+          <span className='text-sm'>{eyebrow}</span>
         </Reveal>
 
         <div className="lg:col-span-9">

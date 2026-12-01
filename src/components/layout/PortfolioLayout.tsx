@@ -34,8 +34,6 @@ export function PortfolioLayout({ children }: PortfolioLayoutProps) {
 
       <MobileHeader activeId={activeId} className="lg:hidden" />
 
-      {/* <ProfileSidebar /> */}
-
       <div>
         <DesktopHeader activeId={activeId} />
 
@@ -45,9 +43,7 @@ export function PortfolioLayout({ children }: PortfolioLayoutProps) {
 
         <Footer />
       </div>
-
-      {/* <FixedSidebarNavigation activeId={activeId} /> */}
-
+      
       <BackToTopButton />
     </div>
   )

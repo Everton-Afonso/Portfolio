@@ -43,6 +43,7 @@ export function MobileHeader({ activeId, className }: HeaderProps) {
           <Button asChild size="sm" className="hidden sm:inline-flex">
             <a href={`mailto:${CONTACT.email}`}>
               {t('navigation.hire')}
+              
               <ArrowUpRight
                 aria-hidden
                 className="group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5"

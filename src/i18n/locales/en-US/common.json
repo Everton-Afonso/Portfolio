@@ -22,15 +22,15 @@
   },
   "hero": {
     "badge": "Full Stack Developer · 5+ years",
-    "titleLine1": "I build fast, scalable e-commerce",
-    "titleHighlight": "platforms.",
+    "titleLine1": "I build e-commerce platforms that are",
     "description": "5+ years building and optimizing enterprise e-commerce platforms with React, Next.js, Node.js, TypeScript, GraphQL and VTEX IO. Shipped features, fixes and performance work across 25+ storefronts.",
     "primaryCta": "View Experience",
     "secondaryCta": "Download Resume",
     "connect": "Contact",
     "location": "Machado, MG · Brazil",
     "localTime": "Local time",
-    "statsLabel": "By the numbers"
+    "statsLabel": "By the numbers",
+    "rotatingWords": ["fast.", "scalable.", "secure.", "well integrated."]
   },
   "about": {
     "eyebrow": "About Me",
@@ -80,14 +80,18 @@
     "sections": {
       "education": "Education",
       "languages": "Languages"
-    }
+    },
+    "previewRole": "Full Stack Developer",
+    "previewSections": ["Experience", "Skills", "Education"]
   },
   "footer": {
     "rights": "All rights reserved.",
     "titleLine1": "Let's build something",
     "titleHighlight": "together.",
     "description": "Open to new remote opportunities and conversations about e-commerce, performance and integrations.",
-    "emailLabel": "Send an e-mail to"
+    "emailLabel": "Send an e-mail to",
+    "copy": "Copy e-mail",
+    "copied": "Copied!"
   },
   "seo": {
     "title": "Everton Afonso | Full Stack Developer — React, Node.js, TypeScript & VTEX IO",

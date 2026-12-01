@@ -22,6 +22,7 @@ const SheetOverlay = React.forwardRef<
     {...props}
   />
 ))
+
 SheetOverlay.displayName = DialogPrimitive.Overlay.displayName
 
 interface SheetContentProps extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> {
@@ -54,6 +55,7 @@ const SheetContent = React.forwardRef<
     </DialogPrimitive.Content>
   </SheetPortal>
 ))
+
 SheetContent.displayName = DialogPrimitive.Content.displayName
 
 const SheetTitle = React.forwardRef<
@@ -66,6 +68,7 @@ const SheetTitle = React.forwardRef<
     {...props}
   />
 ))
+
 SheetTitle.displayName = DialogPrimitive.Title.displayName
 
 const SheetDescription = React.forwardRef<
@@ -78,6 +81,7 @@ const SheetDescription = React.forwardRef<
     {...props}
   />
 ))
+
 SheetDescription.displayName = DialogPrimitive.Description.displayName
 
 export { Sheet, SheetTrigger, SheetClose, SheetContent, SheetOverlay, SheetTitle, SheetDescription }

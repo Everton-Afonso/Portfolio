@@ -96,7 +96,7 @@ export function DesktopHeader({ activeId, className }: DesktopHeaderProps) {
                     data-nav-id={id}
                     aria-current={active ? 'true' : undefined}
                     className={cn(
-                      'relative block whitespace-nowrap rounded-full px-3 py-1.5 text-sm transition-colors duration-300',
+                      'relative block whitespace-nowrap rounded-full px-3 py-1.5 text-base transition-colors duration-300',
                       active ? 'text-background' : 'text-muted-foreground hover:text-foreground',
                     )}
                   >
