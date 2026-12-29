@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react'
  * listener is needed.
  */
 export function useActiveSection(ids: readonly string[]): string {
-  const [activeId, setActiveId] = useState(() => ids[0] ?? '')
+  const [activeId, setActiveId] = useState('')
 
   useEffect(() => {
     if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') return
@@ -38,7 +38,8 @@ export function useActiveSection(ids: readonly string[]): string {
           }
         }
 
-        if (next) setActiveId(next)
+        // Nothing in the band (e.g. the hero, which isn't in the nav): no link is active.
+        setActiveId(next)
       },
       { rootMargin: '-45% 0px -50% 0px', threshold: [0, 0.25, 0.5, 0.75, 1] },
     )

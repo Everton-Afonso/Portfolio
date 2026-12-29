@@ -26,7 +26,9 @@ export function ResumePreview({ locale }: ResumePreviewProps) {
 
       <div className="flex flex-1 flex-col p-7 md:p-9">
         <div className="flex items-center justify-between">
-          <span className="label-mono text-muted-foreground">PDF · {locale}</span>
+          <span className="label-mono text-muted-foreground">
+            PDF · {locale === 'pt-BR' ? 'PT' : 'EN'}
+          </span>
           <span className="size-2 rotate-45 bg-primary" />
         </div>
 

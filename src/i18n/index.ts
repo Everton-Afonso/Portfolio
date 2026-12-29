@@ -39,6 +39,9 @@ void i18n.use(initReactI18next).init({
   defaultNS: 'common',
   interpolation: { escapeValue: false },
   returnNull: false,
+  // Resources are bundled: initialise synchronously so the prerendered HTML and
+  // the first client render use the same strings.
+  initAsync: false,
 })
 
 if (typeof document !== 'undefined') {

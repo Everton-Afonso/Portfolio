@@ -3,11 +3,10 @@
     "skipToContent": "Ir para o conteúdo principal"
   },
   "navigation": {
-    "home": "Início",
     "about": "Sobre",
     "experience": "Experiência",
     "expertise": "Especialidades",
-    "skills": "Tecnologias",
+    "skills": "Stack",
     "resume": "Currículo",
     "openMenu": "Abrir menu de navegação",
     "closeMenu": "Fechar menu de navegação",
@@ -21,9 +20,9 @@
     "email": "E-mail"
   },
   "hero": {
-    "badge": "Desenvolvedor Full Stack · 5+ anos",
+    "badge": "Everton Afonso · Full Stack",
     "titleLine1": "Desenvolvo plataformas de e-commerce",
-    "description": "Mais de 5 anos construindo e otimizando plataformas de e-commerce de grande escala com React, Next.js, Node.js, TypeScript, GraphQL e VTEX IO. Funcionalidades, correções e melhorias de performance entregues em mais de 25 lojas.",
+    "description": "Construo e otimizo plataformas de e-commerce de grande porte com React, Next.js, Node.js, TypeScript, GraphQL e VTEX IO, da interface às integrações com ERP e meios de pagamento.",
     "primaryCta": "Ver experiência",
     "secondaryCta": "Baixar currículo",
     "connect": "Contato",
@@ -34,12 +33,11 @@
   },
   "about": {
     "eyebrow": "Sobre mim",
-    "title": "Muito além de escrever código",
-    "paragraph1": "Sou bacharel em Sistemas de Informação pelo IFSULDEMINAS e construí minha carreira no e-commerce. Comecei no front-end, desenvolvendo lojas em VTEX IO para grandes operações na América Latina, e hoje atuo como Full Stack na operação internacional da Samsung SDS. Sou responsável por performance e segurança de 5 contas VTEX da Samsung Argentina, onde melhorei em 20% o carregamento das páginas (LCP e CLS).",
-    "paragraph2": "Gosto de entender o problema antes de escrever código: investigar a causa, propor a solução mais simples que se sustente e acompanhá-la até a produção. Trabalho bem em times multidisciplinares e remotos, em parceria com Produto, UX/UI, QA e Backend.",
+    "title": "Uma carreira construída no e-commerce",
+    "paragraph1": "Sou bacharel em Sistemas de Informação pelo IFSULDEMINAS. Comecei no front-end, desenvolvendo lojas em VTEX IO para grandes varejistas da América Latina, e hoje trabalho como Full Stack pela Cadastra na operação internacional de e-commerce da Samsung SDS, cuidando da performance e da segurança das lojas VTEX da Samsung Argentina.",
+    "paragraph2": "Gosto de entender o problema antes de escrever código: investigar a causa, propor a solução mais simples que se sustente e acompanhá-la até a produção. Trabalho remoto, em times multidisciplinares, lado a lado com Produto, UX/UI, QA e Backend.",
     "factsTitle": "Em resumo",
     "facts": {
-      "experience": "Experiência",
       "current": "Atualmente",
       "location": "Localização",
       "availability": "Disponibilidade"
@@ -48,13 +46,14 @@
   "experience": {
     "eyebrow": "Trajetória",
     "title": "Experiência profissional",
-    "description": "Mais de 5 anos desenvolvendo, integrando e otimizando plataformas de e-commerce de grande porte, em mais de 25 lojas.",
-    "technologiesLabel": "Tecnologias"
+    "description": "Comecei no front-end em uma agência especializada em VTEX. Hoje trabalho como Full Stack nas contas VTEX da Samsung Argentina.",
+    "technologiesLabel": "Tecnologias",
+    "earlierLabel": "Também na Cadastra"
   },
   "expertise": {
     "eyebrow": "Especialidades",
     "title": "Como posso contribuir com o seu time",
-    "description": "Experiência de ponta a ponta em e-commerce: da interface às integrações, com atenção a performance e estabilidade em produção."
+    "description": "Trabalho no e-commerce de ponta a ponta, da interface às integrações, cuidando de performance e estabilidade em produção."
   },
   "technologies": {
     "eyebrow": "Stack",
@@ -73,7 +72,8 @@
     "title": "Formação e currículo",
     "description": "Formação acadêmica, idiomas e o currículo completo para download.",
     "download": "Currículo completo",
-    "downloadDescription": "Versão em PDF com experiências, competências técnicas e formação, disponível em português e inglês.",
+    "downloadDescription": "PDF com experiência, competências técnicas e formação. Também disponível em inglês.",
+    "otherFile": "Versão em inglês (PDF)",
     "files": {
       "pt-BR": "Baixar currículo"
     },
@@ -88,13 +88,15 @@
     "rights": "Todos os direitos reservados.",
     "titleLine1": "Vamos construir algo",
     "titleHighlight": "juntos.",
-    "description": "Aberto a novas oportunidades remotas e a conversas sobre e-commerce, performance e integrações.",
+    "description": "Estou aberto a oportunidades remotas e a conversar sobre e-commerce, performance e integrações.",
     "emailLabel": "Enviar e-mail para",
     "copy": "Copiar e-mail",
-    "copied": "Copiado!"
+    "copied": "Copiado!",
+    "copyFailed": "Não foi possível copiar. O endereço ficou selecionado para você copiar."
   },
   "seo": {
-    "title": "Everton Afonso | Desenvolvedor Full Stack — React, Node.js, TypeScript e VTEX IO",
-    "description": "Everton Afonso, Desenvolvedor Full Stack com mais de 5 anos de experiência em plataformas de e-commerce com React, Next.js, Node.js, TypeScript, GraphQL e VTEX IO."
+    "title": "Everton Afonso | Desenvolvedor Full Stack: React, Node.js, TypeScript e VTEX IO",
+    "description": "Everton Afonso é Desenvolvedor Full Stack, com mais de 5 anos de experiência em plataformas de e-commerce usando React, Next.js, Node.js, TypeScript, GraphQL e VTEX IO.",
+    "imageAlt": "Everton Afonso, Desenvolvedor Full Stack: plataformas de e-commerce rápidas."
   }
 }

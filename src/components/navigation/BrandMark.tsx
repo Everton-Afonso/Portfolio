@@ -11,7 +11,7 @@ export function BrandMark({ className }: BrandMarkProps) {
     <a
       href="#home"
       className={cn(
-        'group inline-flex shrink-0 items-baseline font-display text-lg font-semibold tracking-[-0.04em] text-foreground',
+        'group inline-flex shrink-0 items-baseline py-2.5 font-display text-lg font-semibold tracking-[-0.04em] text-foreground',
         className,
       )}
     >

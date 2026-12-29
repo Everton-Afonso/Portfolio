@@ -30,7 +30,6 @@ export interface NavLink {
 }
 
 export const NAV_ITEMS: readonly NavLink[] = [
-  { id: 'home', labelKey: 'navigation.home' },
   { id: 'about', labelKey: 'navigation.about' },
   { id: 'experience', labelKey: 'navigation.experience' },
   { id: 'expertise', labelKey: 'navigation.expertise' },

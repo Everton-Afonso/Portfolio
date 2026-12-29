@@ -6,31 +6,25 @@ import type { ProfileEducation, ProfileFact, ProfileLanguage, ProfileStat } from
  */
 export const profileFacts: readonly ProfileFact[] = [
   {
-    id: 'experience',
-    value: {
-      'pt-BR': '5+ anos · mais de 25 lojas de e-commerce',
-      'en-US': '5+ years · 25+ e-commerce storefronts',
-    },
-  },
-  {
     id: 'current',
     value: {
-      'pt-BR': 'Cadastra · Samsung Argentina (5 contas VTEX)',
-      'en-US': 'Cadastra · Samsung Argentina (5 VTEX accounts)',
+      'pt-BR': 'Cadastra · Samsung Argentina',
+      'en-US': 'Cadastra · Samsung Argentina',
     },
   },
   {
     id: 'location',
     value: {
       'pt-BR': 'Machado, MG · Remoto',
-      'en-US': 'Brazil · Remote',
+      'en-US': 'Machado, MG, Brazil · Remote',
     },
   },
   {
     id: 'availability',
     value: {
-      'pt-BR': 'Trabalho remoto em tempo integral',
-      'en-US': 'Full-time remote from Brazil, with overlap with U.S. business hours',
+      'pt-BR':
+        'Remoto em tempo integral, a partir do Brasil, com sobreposição ao horário comercial dos EUA',
+      'en-US': 'Full-time remote from Brazil, overlapping U.S. business hours',
     },
   },
 ]
@@ -48,7 +42,7 @@ export const profileLanguages: readonly ProfileLanguage[] = [
       'pt-BR':
         'Intermediário. Leitura técnica e escrita no dia a dia; conversação em desenvolvimento',
       'en-US':
-        'Intermediate. Comfortable with technical reading and written communication; spoken English actively improving',
+        'Intermediate. Comfortable reading technical material and writing day to day; still improving my spoken English',
     },
   },
 ]
@@ -89,16 +83,16 @@ export const profileStats: readonly ProfileStat[] = [
     value: 20,
     suffix: '%',
     label: {
-      'pt-BR': 'mais rápido no carregamento (LCP e CLS)',
-      'en-US': 'faster page loads (LCP, CLS)',
+      'pt-BR': 'de melhora no carregamento das páginas (LCP e CLS)',
+      'en-US': 'better page load metrics (LCP and CLS)',
     },
   },
   {
     id: 'accounts',
     value: 5,
     label: {
-      'pt-BR': 'contas VTEX da Samsung Argentina',
-      'en-US': 'Samsung Argentina VTEX accounts',
+      'pt-BR': 'contas VTEX (lojas) da Samsung Argentina sob meus cuidados',
+      'en-US': 'Samsung Argentina VTEX accounts (storefronts) in my care',
     },
   },
 ]

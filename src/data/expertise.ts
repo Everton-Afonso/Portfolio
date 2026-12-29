@@ -10,9 +10,9 @@ export const expertise: ExpertiseItem[] = [
     },
     description: {
       'pt-BR':
-        'Interfaces em React e Next.js com TypeScript, componentes reutilizáveis e layouts responsivos fiéis ao Figma.',
+        'Interfaces em React e Next.js com TypeScript, componentes reutilizáveis e layouts responsivos feitos a partir do Figma.',
       'en-US':
-        'React and Next.js interfaces with TypeScript, reusable components and responsive layouts true to Figma.',
+        'React and Next.js interfaces in TypeScript, reusable components and responsive layouts built from Figma designs.',
     },
   },
   {
@@ -38,9 +38,9 @@ export const expertise: ExpertiseItem[] = [
     },
     description: {
       'pt-BR':
-        'Soluções em VTEX IO para catálogo e checkout, com modelagem de dados no VTEX Master Data.',
+        'Apps em VTEX IO para catálogo e checkout, com modelagem de dados no VTEX Master Data, o banco de dados da plataforma.',
       'en-US':
-        'VTEX IO solutions for catalog and checkout, with data modeling in VTEX Master Data.',
+        "VTEX IO apps for catalog and checkout, with data modeling in VTEX Master Data, the platform's database.",
     },
   },
   {
@@ -52,9 +52,9 @@ export const expertise: ExpertiseItem[] = [
     },
     description: {
       'pt-BR':
-        'Core Web Vitals (LCP, CLS, INP), consultas GraphQL mais enxutas, lazy loading e redução de bundle — com ganho de 20% no carregamento das páginas.',
+        'Core Web Vitals (as métricas de velocidade do Google: LCP, CLS, INP), consultas GraphQL mais enxutas, lazy loading e bundles menores.',
       'en-US':
-        'Core Web Vitals (LCP, CLS, INP), leaner GraphQL queries, lazy loading and bundle reduction — delivering a 20% page load improvement.',
+        "Core Web Vitals (Google's speed metrics: LCP, CLS, INP), leaner GraphQL queries, lazy loading and smaller bundles.",
     },
   },
   {
@@ -66,7 +66,7 @@ export const expertise: ExpertiseItem[] = [
     },
     description: {
       'pt-BR':
-        'Investigação e resolução de incidentes em produção e code reviews, em parceria com Produto, UX/UI, QA e Backend.',
+        'Investigação e solução de incidentes em produção e code review, junto com Produto, UX/UI, QA e Backend.',
       'en-US':
         'Diagnosing and resolving production incidents and reviewing code, partnering with Product, UX/UI, QA and Backend.',
     },

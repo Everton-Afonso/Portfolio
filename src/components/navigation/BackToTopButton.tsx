@@ -1,4 +1,5 @@
 import { ArrowUp } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { useScrolledPast } from '@/hooks/useScrolledPast'
@@ -16,7 +17,10 @@ interface BackToTopButtonProps {
  */
 export function BackToTopButton({ threshold = 0.5, className }: BackToTopButtonProps) {
   const { t } = useTranslation()
-  const visible = useScrolledPast(threshold)
+  const past = useScrolledPast(threshold)
+  const footerInView = useFooterInView()
+  // The footer is the end of the page: the button would only cover its content.
+  const visible = past && !footerInView
   const label = t('navigation.backToTop')
 
   return (
@@ -52,4 +56,23 @@ export function BackToTopButton({ threshold = 0.5, className }: BackToTopButtonP
       </span>
     </div>
   )
+}
+
+/** True while the contact footer is on screen. */
+function useFooterInView(): boolean {
+  const [inView, setInView] = useState(false)
+
+  useEffect(() => {
+    const footer = document.getElementById('contact')
+    if (!footer) return
+
+    const observer = new IntersectionObserver(([entry]) =>
+      setInView(entry?.isIntersecting ?? false),
+    )
+    observer.observe(footer)
+
+    return () => observer.disconnect()
+  }, [])
+
+  return inView
 }
