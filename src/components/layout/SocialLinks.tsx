@@ -22,14 +22,14 @@ export function SocialLinks({ variant = 'icon', hideEmail = false, className }: 
 
   if (variant === 'text') {
     return (
-      <ul className={cn('flex flex-wrap items-center gap-x-8 gap-y-3', className)}>
+      <ul className={cn('flex flex-wrap items-center gap-x-8 gap-y-1', className)}>
         {links.map(({ id, label, href }) => (
           <li key={id}>
             <a
               href={href}
               target={id !== 'email' ? '_blank' : undefined}
               rel={id !== 'email' ? 'noreferrer noopener' : undefined}
-              className="group inline-flex items-center gap-1.5 text-base opacity-70 transition-opacity duration-200 hover:opacity-100 focus-visible:opacity-100"
+              className="group inline-flex min-h-11 items-center gap-1.5 text-base opacity-70 transition-opacity duration-200 hover:opacity-100 focus-visible:opacity-100"
             >
               <span className="link-underline">{label}</span>
               <ArrowUpRight
@@ -53,7 +53,7 @@ export function SocialLinks({ variant = 'icon', hideEmail = false, className }: 
           rel={id !== 'email' ? 'noreferrer noopener' : undefined}
           aria-label={label}
           title={label}
-          className="inline-flex size-9 items-center justify-center rounded-full text-muted-foreground transition-[background-color,color,transform] duration-200 hover:bg-muted hover:text-foreground active:scale-[0.94]"
+          className="inline-flex size-11 items-center justify-center rounded-full text-muted-foreground transition-[background-color,color,transform] duration-200 hover:bg-muted hover:text-foreground active:scale-[0.94]"
         >
           <Icon className="size-4" aria-hidden />
         </a>

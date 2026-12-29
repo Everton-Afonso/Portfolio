@@ -1,3 +1,7 @@
+@import '@fontsource-variable/geist/wght.css';
+@import '@fontsource-variable/geist-mono/wght.css';
+@import '@fontsource/instrument-serif/latin-400-italic.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -37,7 +41,7 @@
 
     --radius: 1rem;
 
-    --section-pad: 6rem;
+    --section-pad: 1rem;
 
     /* Motion tokens */
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -51,7 +55,7 @@
 
   @media (min-width: 768px) {
     :root {
-      --section-pad: 9rem;
+      --section-pad: 1rem;
     }
   }
 
@@ -68,6 +72,8 @@
   body {
     @apply bg-background font-sans text-foreground antialiased;
     text-rendering: optimizeLegibility;
+    /* Long words wrap instead of pushing the page sideways at large text sizes. */
+    overflow-wrap: break-word;
     font-feature-settings: 'ss01', 'cv11';
   }
 
@@ -79,8 +85,9 @@
     @apply bg-primary text-primary-foreground;
   }
 
+  /* Ring uses the text-safe orange: 5.8:1 on paper, 7.7:1 on ink (WCAG 1.4.11). */
   :focus-visible {
-    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+    @apply outline-none ring-2 ring-[hsl(var(--accent-text))] ring-offset-2 ring-offset-background;
   }
 }
 
@@ -180,11 +187,6 @@
     transform: scaleX(1);
   }
 
-  /* ---------- Marquee ---------- */
-  .marquee-mask {
-    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-  }
-
   /* ---------- Mobile menu stagger ---------- */
   [data-state='open'] .menu-item {
     animation: menu-item-in 0.6s var(--ease-out) both;
@@ -192,8 +194,7 @@
   }
 
   /* ---------- Scroll-driven details (progressive enhancement) ---------- */
-  .scroll-progress,
-  .timeline-fill {
+  .scroll-progress {
     display: none;
   }
 
@@ -221,19 +222,38 @@
     mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%);
   }
 
-  /* ---------- Odometer digit column ---------- */
-  .roll-col {
-    transition: transform 2s var(--ease-out);
-  }
-
-  /* ---------- Slow spin for the download seal ---------- */
-  .spin-slow {
-    animation: spin 18s linear infinite;
-  }
-
   /* ---------- Idle float for decorative blobs on touch devices ---------- */
   .idle-float {
     animation: idle-float 14s ease-in-out infinite;
+  }
+
+  /* ---------- Hero entrance (CSS only: runs at first paint, before JS) ---------- */
+  .hero-word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding: 0 0.06em 0.12em;
+    margin: 0 -0.06em -0.12em;
+  }
+
+  .hero-word > span {
+    display: inline-block;
+    animation: hero-rise 1s var(--ease-out) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  .hero-in {
+    animation: hero-in 0.6s var(--ease-out) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  /* ---------- Rotating headline word ---------- */
+  .word-in {
+    animation: word-in 0.7s var(--ease-out) both;
+  }
+
+  .word-out {
+    animation: word-out 0.7s var(--ease-out) both;
   }
 
   /* Viewport height with a fallback for browsers without dvh support. */
@@ -251,14 +271,6 @@
       animation: grow-x linear both;
       animation-timeline: scroll(root);
     }
-
-    .timeline-fill {
-      display: block;
-      transform-origin: top;
-      animation: grow-y linear both;
-      animation-timeline: view();
-      animation-range: cover 10% cover 60%;
-    }
   }
 }
 
@@ -271,12 +283,12 @@
   }
 }
 
-@keyframes grow-y {
+@keyframes hero-rise {
   from {
-    transform: scaleY(0);
+    transform: translate3d(0, 110%, 0);
   }
   to {
-    transform: scaleY(1);
+    transform: none;
   }
 }
 
@@ -287,6 +299,39 @@
   }
   50% {
     transform: translate3d(12%, 8%, 0);
+  }
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 55%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes word-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -55%, 0);
+  }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -349,14 +394,22 @@
     transition: none;
   }
 
-  .roll-col {
-    transition: none;
+  .hero-word > span,
+  .idle-float {
+    animation: none;
   }
 
-  .spin-slow,
-  .idle-float,
-  .animate-ping {
-    animation: none !important;
+  .hero-in {
+    animation-name: motion-fade-in;
+  }
+
+  .word-in,
+  .word-out {
+    animation: none;
+  }
+
+  .word-out {
+    opacity: 0;
   }
 
   [data-state='open'] .menu-item {

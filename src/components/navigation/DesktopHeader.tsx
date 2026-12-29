@@ -1,13 +1,15 @@
-import { Download } from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
 import { useLayoutEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { ScrollProgress } from '@/components/layout/ScrollProgress'
 import { BrandMark } from '@/components/navigation/BrandMark'
 import { LanguageSwitcher } from '@/components/navigation/LanguageSwitcher'
+import { Button } from '@/components/ui/button'
 import { useLocale } from '@/hooks/useLocalization'
+import { useOverInk } from '@/hooks/useOverInk'
 import { useScrolled } from '@/hooks/useScrolled'
-import { NAV_ITEMS, RESUME_FILES } from '@/lib/constants'
+import { NAV_ITEMS } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 
 interface DesktopHeaderProps {
@@ -24,6 +26,7 @@ export function DesktopHeader({ activeId, className }: DesktopHeaderProps) {
   const { t } = useTranslation()
   const [locale] = useLocale()
   const scrolled = useScrolled()
+  const overInk = useOverInk()
   const listRef = useRef<HTMLElement>(null)
   const indicatorRef = useRef<HTMLSpanElement>(null)
 
@@ -68,7 +71,9 @@ export function DesktopHeader({ activeId, className }: DesktopHeaderProps) {
   return (
     <header
       className={cn(
-        'sticky top-0 z-40 hidden w-full border-b transition-[background-color,border-color] duration-300 lg:block',
+        'sticky top-0 z-40 hidden w-full border-b transition-[background-color,border-color] duration-300 nav:block',
+        // Over dark sections the header takes the ink tokens too.
+        overInk && 'theme-ink',
         scrolled
           ? 'border-border bg-background/80 backdrop-blur-md'
           : 'border-transparent bg-transparent',
@@ -111,17 +116,13 @@ export function DesktopHeader({ activeId, className }: DesktopHeaderProps) {
         <div className="flex shrink-0 items-center gap-2">
           <LanguageSwitcher />
 
-          <a
-            href={RESUME_FILES[locale]}
-            download
-            className="group inline-flex h-9 items-center gap-1.5 rounded-full border border-foreground/15 px-4 text-sm text-foreground transition-[border-color,transform] duration-200 hover:border-foreground/40 active:scale-[0.97]"
-          >
-            <Download
-              className="size-3.5 transition-transform duration-300 ease-out-strong group-hover:translate-y-0.5"
-              aria-hidden
-            />
-            {t('navigation.resume')}
-          </a>
+          {/* The résumé is one click away in the nav; the bar's one action is contact. */}
+          <Button asChild size="sm">
+            <a href="#contact">
+              {t('navigation.hire')}
+              <ArrowDown aria-hidden className="group-hover/btn:translate-y-0.5" />
+            </a>
+          </Button>
         </div>
       </div>
 

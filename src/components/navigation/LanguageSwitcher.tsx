@@ -24,8 +24,10 @@ export function LanguageSwitcher({ className }: LanguageSwitcherProps) {
       type="button"
       onClick={() => setLocale(nextLocale as Locale)}
       aria-label={t('navigation.switchLanguage')}
+      // The label is written in the language it switches to.
+      lang={nextLocale}
       className={cn(
-        'group relative inline-flex h-9 items-center rounded-full border border-foreground/15 p-0.5 font-mono text-[0.6875rem] uppercase tracking-[0.08em] transition-[border-color,transform] duration-200 hover:border-foreground/40 active:scale-[0.96]',
+        'group relative inline-flex h-11 items-center rounded-full border border-foreground/15 p-0.5 font-mono text-xs lg:h-9 uppercase tracking-[0.08em] transition-[border-color,transform] duration-200 hover:border-foreground/40 active:scale-[0.96]',
         className,
       )}
     >

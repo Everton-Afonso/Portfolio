@@ -20,29 +20,25 @@ export const experiences: Experience[] = [
       'en-US': 'Remote',
     },
     client: {
-      'pt-BR': 'Cliente: Samsung SDS — operação internacional de e-commerce',
-      'en-US': 'Client: Samsung SDS — international e-commerce operation',
-    },
-    summary: {
-      'pt-BR': 'Atual: Samsung Argentina, 5 contas VTEX (performance e segurança).',
-      'en-US': 'Current: Samsung Argentina, 5 VTEX accounts (performance and security).',
+      'pt-BR': 'Cliente: Samsung SDS, operação internacional de e-commerce',
+      'en-US': 'Client: Samsung SDS, international e-commerce operation',
     },
     description: [
       {
         'pt-BR':
-          'Melhorei em 20% o carregamento das páginas (LCP e CLS), refatorando páginas críticas da loja e otimizando consultas GraphQL para eliminar buscas de dados desnecessárias.',
+          'Melhorei em 20% as métricas de carregamento (LCP e CLS) refatorando páginas críticas da loja e otimizando consultas GraphQL para eliminar buscas de dados desnecessárias.',
         'en-US':
-          'Improved page load performance by 20% (LCP, CLS) by refactoring critical storefront pages and optimizing GraphQL queries to cut unnecessary data fetching.',
+          'Improved page load metrics (LCP and CLS) by 20% by refactoring critical storefront pages and optimizing GraphQL queries to cut unnecessary data fetching.',
       },
       {
         'pt-BR':
-          'Desenvolvo uma arquitetura centralizada de apps compartilhados entre as 5 contas, reduzindo duplicação de código e simplificando manutenção e deploy.',
+          'Construo uma arquitetura centralizada de apps compartilhados entre as 5 contas VTEX (lojas) da Samsung Argentina, o que reduz código duplicado e simplifica manutenção e deploy.',
         'en-US':
-          'Building a centralized architecture for apps shared across the 5 accounts, reducing duplicated code and simplifying maintenance and deployment.',
+          "Building a centralized architecture for apps shared across Samsung Argentina's 5 VTEX accounts (storefronts), which cuts duplicated code and simplifies maintenance and deployment.",
       },
       {
         'pt-BR':
-          'Conduzo a migração da Edition VTEX da Samsung Argentina de uma Edition de vendor para a Edition nativa da VTEX, validando a mudança em uma conta de testes antes da produção.',
+          'Conduzo a migração da Edition VTEX da Samsung Argentina, de uma Edition de vendor para a nativa da VTEX, validando a mudança em uma conta de testes antes da produção.',
         'en-US':
           "Leading the migration of Samsung Argentina's VTEX Edition from a vendor-specific edition to the native VTEX edition, validating the change on a sandbox account before production.",
       },
@@ -52,6 +48,8 @@ export const experiences: Experience[] = [
         'en-US':
           'Implemented security improvements to prevent sensitive data exposure across storefronts and integrations.',
       },
+    ],
+    earlier: [
       {
         'pt-BR':
           'Em contas anteriores, entreguei correções de bugs, melhorias de performance e novas funcionalidades em 15 a 20 lojas de e-commerce, criando várias funcionalidades do zero.',
@@ -103,7 +101,7 @@ export const experiences: Experience[] = [
     description: [
       {
         'pt-BR':
-          'Entreguei funcionalidades, correções e melhorias contínuas em mais de 10 lojas VTEX IO de grande porte.',
+          'Entreguei funcionalidades, correções de bugs e melhorias de performance em mais de 10 lojas VTEX IO de grande porte.',
         'en-US':
           'Delivered features, bug fixes and performance improvements for over 10 large-scale online stores on VTEX IO.',
       },

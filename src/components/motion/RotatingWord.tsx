@@ -1,7 +1,6 @@
-import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 
-import { EASE_OUT } from '@/lib/motion'
+import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { cn } from '@/lib/utils'
 
 interface RotatingWordProps {
@@ -12,44 +11,55 @@ interface RotatingWordProps {
 }
 
 /**
- * Cycles through words in place: the old word lifts and blurs out while the
- * next rises in (overlapping, popLayout). Screen readers get the full list once
- * instead of a live-changing word.
+ * Cycles through words in place: the old word lifts and fades out while the
+ * next rises in (CSS keyframes, overlapping). Screen readers get the full list
+ * once instead of a live-changing word. Reduced motion: the first word stays;
+ * hovering pauses it (WCAG 2.2.2).
  */
 export function RotatingWord({ words, interval = 2800, className }: RotatingWordProps) {
-  const [index, setIndex] = useState(0)
+  const [step, setStep] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const reduce = useReducedMotion()
 
   useEffect(() => {
-    if (words.length < 2) return
+    if (words.length < 2 || reduce || paused) return
 
     const id = window.setInterval(() => {
       // Don't spin while the tab is hidden.
-      if (document.visibilityState === 'visible') {
-        setIndex((current) => (current + 1) % words.length)
-      }
+      if (document.visibilityState === 'visible') setStep((current) => current + 1)
     }, interval)
 
     return () => window.clearInterval(id)
-  }, [words.length, interval])
+  }, [words.length, interval, reduce, paused])
 
-  const word = words[index % words.length] ?? ''
+  const word = words[step % words.length] ?? ''
+  const previous = step > 0 ? (words[(step - 1) % words.length] ?? '') : null
 
   return (
-    <span className={cn('relative inline-flex', className)}>
+    <span
+      className={cn('relative inline-flex', className)}
+      onPointerEnter={() => setPaused(true)}
+      onPointerLeave={() => setPaused(false)}
+    >
       <span className="sr-only">{words.join(', ')}</span>
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span
-          key={word}
+
+      {previous !== null ? (
+        <span
+          key={`out-${step}`}
           aria-hidden
-          initial={{ y: '55%', opacity: 0, filter: 'blur(8px)' }}
-          animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
-          exit={{ y: '-55%', opacity: 0, filter: 'blur(8px)' }}
-          transition={{ duration: 0.7, ease: EASE_OUT }}
-          className="inline-block whitespace-nowrap"
+          className="word-out absolute left-0 top-0 inline-block whitespace-nowrap"
         >
-          {word}
-        </motion.span>
-      </AnimatePresence>
+          {previous}
+        </span>
+      ) : null}
+
+      <span
+        key={`in-${step}`}
+        aria-hidden
+        className={cn('inline-block whitespace-nowrap', step > 0 && 'word-in')}
+      >
+        {word}
+      </span>
     </span>
   )
 }

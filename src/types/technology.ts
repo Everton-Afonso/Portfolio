@@ -3,6 +3,5 @@ export type TechnologyCategory = 'frontend' | 'backend' | 'ecommerce' | 'databas
 export interface Technology {
   id: string
   name: string
-  mark: string
   category: TechnologyCategory
 }

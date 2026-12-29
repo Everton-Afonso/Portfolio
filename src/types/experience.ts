@@ -11,5 +11,7 @@ export interface Experience {
   /** Short company context shown above the responsibilities. */
   summary?: LocalizedText
   description: LocalizedText[]
+  /** Further work at the same company, listed under its own label. */
+  earlier?: LocalizedText[]
   technologies: string[]
 }

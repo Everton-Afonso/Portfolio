@@ -1,4 +1,4 @@
-import { ArrowUpRight, Menu } from 'lucide-react'
+import { ArrowDown, Menu } from 'lucide-react'
 import { useState } from 'react'
 import type * as React from 'react'
 import { useTranslation } from 'react-i18next'
@@ -7,7 +7,7 @@ import { SocialLinks } from '@/components/layout/SocialLinks'
 import { LanguageSwitcher } from '@/components/navigation/LanguageSwitcher'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
-import { CONTACT, NAV_ITEMS } from '@/lib/constants'
+import { NAV_ITEMS } from '@/lib/constants'
 import { cn } from '@/lib/utils'
 
 interface MobileMenuProps {
@@ -24,7 +24,7 @@ export function MobileMenu({ activeId }: MobileMenuProps) {
         <button
           type="button"
           aria-label={t('navigation.openMenu')}
-          className="inline-flex size-10 items-center justify-center rounded-full border border-foreground/15 text-foreground transition-[background-color,transform] duration-200 hover:bg-muted active:scale-[0.94] lg:hidden"
+          className="inline-flex size-11 items-center justify-center rounded-full border border-foreground/15 text-foreground transition-[background-color,transform] duration-200 hover:bg-muted active:scale-[0.94] nav:hidden"
         >
           <Menu className="size-5" aria-hidden />
         </button>
@@ -52,7 +52,7 @@ export function MobileMenu({ activeId }: MobileMenuProps) {
                       aria-current={active ? 'true' : undefined}
                       className={cn(
                         'group flex items-baseline gap-4 py-3.5 font-display text-base font-medium tracking-[-0.04em] transition-colors duration-200',
-                        active ? 'text-foreground' : 'text-foreground/55 hover:text-foreground',
+                        active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
                       )}
                     >
                       {t(labelKey)}
@@ -81,9 +81,9 @@ export function MobileMenu({ activeId }: MobileMenuProps) {
           </div>
           <SheetClose asChild>
             <Button asChild size="lg" className="w-full">
-              <a href={`mailto:${CONTACT.email}`}>
+              <a href="#contact">
                 {t('navigation.hire')}
-                <ArrowUpRight aria-hidden />
+                <ArrowDown aria-hidden />
               </a>
             </Button>
           </SheetClose>

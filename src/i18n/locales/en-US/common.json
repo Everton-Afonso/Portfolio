@@ -3,29 +3,28 @@
     "skipToContent": "Skip to main content"
   },
   "navigation": {
-    "home": "Home",
     "about": "About",
     "experience": "Experience",
     "expertise": "Expertise",
-    "skills": "Tech Stack",
+    "skills": "Stack",
     "resume": "Resume",
     "openMenu": "Open navigation menu",
     "closeMenu": "Close navigation menu",
     "menu": "Menu",
     "primary": "Main navigation",
     "switchLanguage": "Mudar para português",
-    "hire": "Get in Touch",
+    "hire": "Get in touch",
     "backToTop": "Back to top"
   },
   "social": {
-    "email": "E-mail"
+    "email": "Email"
   },
   "hero": {
-    "badge": "Full Stack Developer · 5+ years",
+    "badge": "Everton Afonso · Full Stack",
     "titleLine1": "I build e-commerce platforms that are",
-    "description": "5+ years building and optimizing enterprise e-commerce platforms with React, Next.js, Node.js, TypeScript, GraphQL and VTEX IO. Shipped features, fixes and performance work across 25+ storefronts.",
-    "primaryCta": "View Experience",
-    "secondaryCta": "Download Resume",
+    "description": "I build and optimize large-scale e-commerce platforms with React, Next.js, Node.js, TypeScript, GraphQL and VTEX IO, from the interface to ERP and payment integrations.",
+    "primaryCta": "View experience",
+    "secondaryCta": "Download resume",
     "connect": "Contact",
     "location": "Machado, MG · Brazil",
     "localTime": "Local time",
@@ -33,13 +32,12 @@
     "rotatingWords": ["fast.", "scalable.", "secure.", "well integrated."]
   },
   "about": {
-    "eyebrow": "About Me",
-    "title": "More Than Just Writing Code",
-    "paragraph1": "I hold a Bachelor's degree in Information Systems from IFSULDEMINAS and built my career in e-commerce. I started on the frontend, building VTEX IO storefronts for large operations across Latin America, and today I work as a Full Stack Developer on Samsung SDS's international operation. I'm responsible for performance and security on 5 Samsung Argentina VTEX accounts, where I improved page load metrics (LCP, CLS) by 20%.",
-    "paragraph2": "I like to understand the problem before writing code: find the root cause, propose the simplest solution that holds up, and follow it through to production. I work well in cross-functional, remote teams, partnering with Product, UX/UI, QA and Backend.",
-    "factsTitle": "At a Glance",
+    "eyebrow": "About me",
+    "title": "A career built in e-commerce",
+    "paragraph1": "I have a Bachelor's degree in Information Systems from IFSULDEMINAS. I started on the frontend, building VTEX IO storefronts for large Latin American retailers, and today I work at Cadastra as a Full Stack Developer on Samsung SDS's international e-commerce operation, owning performance and security for Samsung Argentina's VTEX storefronts.",
+    "paragraph2": "I like to understand the problem before writing code: find the root cause, propose the simplest solution that holds up, and follow it through to production. I work remotely on cross-functional teams, side by side with Product, UX/UI, QA and Backend.",
+    "factsTitle": "At a glance",
     "facts": {
-      "experience": "Experience",
       "current": "Currently",
       "location": "Location",
       "availability": "Availability"
@@ -47,18 +45,19 @@
   },
   "experience": {
     "eyebrow": "Career",
-    "title": "Professional Experience",
-    "description": "5+ years building, integrating and optimizing large-scale e-commerce platforms across 25+ storefronts.",
-    "technologiesLabel": "Technologies"
+    "title": "Professional experience",
+    "description": "I started on the frontend at a VTEX-focused agency. Today I work full stack on Samsung Argentina's VTEX accounts.",
+    "technologiesLabel": "Technologies",
+    "earlierLabel": "Also at Cadastra"
   },
   "expertise": {
     "eyebrow": "Expertise",
-    "title": "How I Can Help Your Team",
-    "description": "End-to-end e-commerce experience: from the interface to integrations, with attention to performance and production stability."
+    "title": "How I can help your team",
+    "description": "I work across the whole e-commerce stack, from the interface to integrations, and keep an eye on performance and stability in production."
   },
   "technologies": {
     "eyebrow": "Tech Stack",
-    "title": "Technologies I Use Every Day",
+    "title": "Technologies I use every day",
     "description": "The tools I work with in production.",
     "categories": {
       "frontend": "Frontend",
@@ -70,12 +69,13 @@
   },
   "resume": {
     "eyebrow": "Resume",
-    "title": "Education & Resume",
-    "description": "Education, languages and the full resume available for download.",
-    "download": "Full Resume",
-    "downloadDescription": "PDF version with experience, technical skills and education, available in English and Portuguese.",
+    "title": "Education and resume",
+    "description": "Education, languages and the full resume to download.",
+    "download": "Full resume",
+    "downloadDescription": "PDF with experience, technical skills and education. Also available in Portuguese.",
+    "otherFile": "Portuguese version (PDF)",
     "files": {
-      "en-US": "Download Resume"
+      "en-US": "Download resume"
     },
     "sections": {
       "education": "Education",
@@ -88,13 +88,15 @@
     "rights": "All rights reserved.",
     "titleLine1": "Let's build something",
     "titleHighlight": "together.",
-    "description": "Open to new remote opportunities and conversations about e-commerce, performance and integrations.",
-    "emailLabel": "Send an e-mail to",
-    "copy": "Copy e-mail",
-    "copied": "Copied!"
+    "description": "I'm open to remote roles and happy to talk about e-commerce, performance and integrations.",
+    "emailLabel": "Send an email to",
+    "copy": "Copy email",
+    "copied": "Copied!",
+    "copyFailed": "Couldn’t copy. The address is selected so you can copy it."
   },
   "seo": {
-    "title": "Everton Afonso | Full Stack Developer — React, Node.js, TypeScript & VTEX IO",
-    "description": "Everton Afonso, Full Stack Developer with 5+ years of experience building e-commerce platforms with React, Next.js, Node.js, TypeScript, GraphQL and VTEX IO."
+    "title": "Everton Afonso | Full Stack Developer: React, Node.js, TypeScript and VTEX IO",
+    "description": "Everton Afonso, Full Stack Developer with 5+ years of experience building e-commerce platforms with React, Next.js, Node.js, TypeScript, GraphQL and VTEX IO.",
+    "imageAlt": "Everton Afonso, Full Stack Developer: fast e-commerce platforms."
   }
 }

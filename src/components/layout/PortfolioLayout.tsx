@@ -13,11 +13,8 @@ interface PortfolioLayoutProps {
 }
 
 /**
- * Shared layout that reserves space for both fixed sidebars.
- *
- * - Left rail: visible from `lg`, icon navigation.
- * - Right profile: visible from `xl`, internally scrollable.
- * - Below `lg` the existing `Header` (drawer + actions) handles navigation.
+ * Shared page shell: sticky top bar (DesktopHeader from `lg`, MobileHeader
+ * with drawer below it), main content, footer and back-to-top button.
  */
 export function PortfolioLayout({ children }: PortfolioLayoutProps) {
   const { t } = useTranslation()
@@ -32,7 +29,7 @@ export function PortfolioLayout({ children }: PortfolioLayoutProps) {
         {t('common.skipToContent')}
       </a>
 
-      <MobileHeader activeId={activeId} className="lg:hidden" />
+      <MobileHeader activeId={activeId} className="nav:hidden" />
 
       <div>
         <DesktopHeader activeId={activeId} />
@@ -43,7 +40,7 @@ export function PortfolioLayout({ children }: PortfolioLayoutProps) {
 
         <Footer />
       </div>
-      
+
       <BackToTopButton />
     </div>
   )

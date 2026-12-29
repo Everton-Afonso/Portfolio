@@ -1,6 +1,6 @@
 import type { LocalizedText } from '@/types/locale'
 
-export type ProfileFactId = 'experience' | 'current' | 'location' | 'availability'
+export type ProfileFactId = 'current' | 'location' | 'availability'
 
 export interface ProfileFact {
   id: ProfileFactId
